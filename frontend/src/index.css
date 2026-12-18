@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-bg: #ffffff;
+  --c-surface: #f5f6f8;
+  --c-surface-alt: #edeff2;
+  --c-fg: #1e2329;
+  --c-muted: #667085;
+  --c-line: #e1e4e8;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-alt: var(--c-surface-alt);
+  --color-border: var(--c-line);
+  --color-text: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-bg: var(--c-bg);
+  --color-fg: var(--c-fg);
+  --color-line: var(--c-line);
+}
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-primary: #d4002a;
+  --color-primary-hover: #b30023;
+  --color-primary-soft: #fdecef;
+
+  --color-success: #1f8a4c;
+  --color-success-soft: #e8f5ed;
+  --color-warning: #c77700;
+  --color-warning-soft: #fff3de;
+  --color-danger: #c42b1c;
+  --color-danger-soft: #fdeceb;
+
+  --color-primary-50: #f1f5fb;
+  --color-primary-100: #dfe8f5;
+  --color-primary-200: #c0d1ea;
+  --color-primary-300: #94b0d9;
+  --color-primary-400: #6288c4;
+  --color-primary-500: #3f67ad;
+  --color-primary-600: #2d5090;
+  --color-primary-700: #264174;
+  --color-primary-800: #14294a;
+  --color-primary-900: #0b1f3a;
+  --color-primary-950: #06142a;
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-200: #fed7aa;
+  --color-accent-300: #fdba74;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+  --color-accent-800: #9a3412;
+  --color-accent-900: #7c2d12;
+
+  --shadow-panel: 0 1px 2px rgb(16 24 40 / 0.06), 0 6px 16px rgb(16 24 40 / 0.08);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-card-hover: 0 2px 8px rgb(16 24 40 / 0.1);
+  --shadow-pop: 0 8px 24px rgb(16 24 40 / 0.16);
+  --shadow-nav: 0 1px 0 rgb(16 24 40 / 0.06), 0 4px 12px rgb(16 24 40 / 0.05);
+
+  --container-site: 1200px;
+
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.18s ease-out both;
+  --animate-drive-loader: drive-loader 1.5s ease-in-out infinite;
+  --animate-fill-bar: fill-bar 3.6s linear forwards;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes fill-bar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes drive-loader {
+    0% { transform: translateX(-70%); }
+    100% { transform: translateX(170%); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -0.01em; }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-photo {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 24%);
+    mask-image: linear-gradient(to right, transparent, #000 24%);
+  }
+}
+
+.react-datepicker-wrapper { width: 100%; }
+.react-datepicker-popper { z-index: 60 !important; }
+.react-datepicker {
+  font-family: var(--font-sans);
+  background-color: #fff;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+.react-datepicker__header { background-color: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.react-datepicker__current-month,
+.react-datepicker-time__header,
+.react-datepicker__day-name,
+.react-datepicker__day { color: var(--color-text); }
+.react-datepicker__day:hover { background-color: var(--color-surface-alt); border-radius: 4px; }
+.react-datepicker__day--disabled { color: var(--color-muted) !important; opacity: 0.4; }
+.react-datepicker__day--selected,
+.react-datepicker__day--range-start,
+.react-datepicker__day--range-end,
+.react-datepicker__day--keyboard-selected {
+  background-color: var(--color-primary) !important;
+  color: #fff !important;
+  border-radius: 4px;
+}
+.react-datepicker__day--in-range,
+.react-datepicker__day--in-selecting-range {
+  background-color: var(--color-primary-soft);
+  color: var(--color-text);
+}

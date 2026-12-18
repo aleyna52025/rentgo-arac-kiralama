@@ -1,0 +1,11 @@
+Merhaba {{ name }},
+
+RentGo hesabınızı etkinleştirmek için doğrulama kodunuz:
+
+    {{ code }}
+
+Kod {{ minutes }} dakika geçerlidir. Kayıt sayfasındaki doğrulama alanına girin.
+
+Bu kaydı siz yapmadıysanız bu e-postayı dikkate almayın; hesap doğrulanmadan kullanılamaz.
+
+RentGo

@@ -1,0 +1,5 @@
+:root[data-palette="blue"] {
+  --color-primary: #0b5fa5;
+  --color-primary-hover: #084b85;
+  --color-primary-soft: #e8f1f9;
+}

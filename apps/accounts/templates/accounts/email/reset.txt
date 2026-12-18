@@ -1,0 +1,11 @@
+Merhaba {{ name }},
+
+RentGo hesabınızın parolasını sıfırlamak için kodunuz:
+
+    {{ code }}
+
+Kod {{ minutes }} dakika geçerlidir. Parola sıfırlama sayfasındaki kod alanına girin ve yeni parolanızı belirleyin.
+
+Parola sıfırlamayı siz istemediyseniz bu e-postayı dikkate almayın; parolanız değişmez. Kodu kimseyle paylaşmayın.
+
+RentGo

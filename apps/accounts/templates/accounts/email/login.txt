@@ -1,0 +1,11 @@
+Merhaba {{ name }},
+
+RentGo hesabınıza giriş yapmak için kodunuz:
+
+    {{ code }}
+
+Kod {{ minutes }} dakika geçerlidir. Giriş sayfasındaki kod alanına girin.
+
+Bu girişi siz yapmadıysanız kodu kimseyle paylaşmayın ve parolanızı hemen değiştirin; parolanız başkasının elinde olabilir.
+
+RentGo
