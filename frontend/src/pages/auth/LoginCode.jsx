@@ -7,6 +7,7 @@ import { resendLoginCode } from '../../api/auth'
 import { useAuth } from '../../hooks/useAuth'
 import { ROUTES } from '../../utils/constants'
 import { fullName } from '../../utils/format'
+import { tx } from '../../i18n'
 
 export default function LoginCode() {
   const { verifyLogin } = useAuth()
@@ -16,22 +17,22 @@ export default function LoginCode() {
   if (!challenge) return <Navigate to={ROUTES.LOGIN} replace />
 
   const notice = emailSent === false
-    ? 'Kod şu anda gönderilemedi. Birazdan "Kodu yeniden gönder" ile tekrar deneyin.'
-    : <>Giriş kodu <strong className="break-all">{email}</strong> adresine gönderildi. Kod 15 dakika geçerlidir; gelen kutunuzda yoksa spam klasörüne bakın.</>
+    ? tx('Kod şu anda gönderilemedi. Birazdan "Kodu yeniden gönder" ile tekrar deneyin.')
+    : <>{tx('Giriş kodu')} <strong className="break-all">{email}</strong> {tx('adresine gönderildi. Kod 15 dakika geçerlidir; gelen kutunuzda yoksa spam klasörüne bakın.')}</>
 
   return (
     <AuthShell
-      title="Giriş kodunu gir"
-      subtitle="Hesabının güvenliği için e-postana gönderdiğimiz 6 haneli kodu gir."
-      footer={<>Farklı bir hesapla mı gireceksin? <Link to={ROUTES.LOGIN} state={{ from }} className="font-semibold text-primary hover:underline">Giriş sayfasına dön</Link></>}
+      title={tx('Giriş kodunu gir')}
+      subtitle={tx('Hesabının güvenliği için e-postana gönderdiğimiz 6 haneli kodu gir.')}
+      footer={<>{tx('Farklı bir hesapla mı gireceksin?')} <Link to={ROUTES.LOGIN} state={{ from }} className="font-semibold text-primary hover:underline">{tx('Giriş sayfasına dön')}</Link></>}
     >
-      <Seo title="Giriş Kodu" />
+      <Seo title={tx('Giriş Kodu')} />
       <CodeForm
         notice={notice}
         initialCooldown={emailSent ? RESEND_SECONDS : 0}
         onVerify={async (code) => {
           const user = await verifyLogin(challenge, code)
-          toast.success(`Hoş geldiniz, ${fullName(user)}`)
+          toast.success(tx('Hoş geldiniz, {user}', { user: fullName(user) }))
         }}
         onResend={() => resendLoginCode(challenge)}
         onError={(parsed) => {

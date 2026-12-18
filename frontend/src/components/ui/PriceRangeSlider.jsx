@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { formatPrice } from '../../utils/format'
 import { PRICE_MAX, PRICE_MIN, PRICE_STEP } from '../../utils/vehicleFilters'
+import { tx } from '../../i18n'
 
 export default function PriceRangeSlider({ value, onCommit }) {
   const id = useId()
@@ -28,7 +29,7 @@ export default function PriceRangeSlider({ value, onCommit }) {
         <div className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-sm bg-primary" style={{ left: `${left}%`, right: `${right}%` }} />
         <input
           type="range"
-          aria-label="En düşük günlük fiyat"
+          aria-label={tx('En düşük günlük fiyat')}
           id={`${id}-min`}
           min={PRICE_MIN}
           max={PRICE_MAX}
@@ -42,7 +43,7 @@ export default function PriceRangeSlider({ value, onCommit }) {
         />
         <input
           type="range"
-          aria-label="En yüksek günlük fiyat"
+          aria-label={tx('En yüksek günlük fiyat')}
           id={`${id}-max`}
           min={PRICE_MIN}
           max={PRICE_MAX}
@@ -55,7 +56,7 @@ export default function PriceRangeSlider({ value, onCommit }) {
           className={input}
         />
       </div>
-      <p className="mt-2 text-xs text-muted">Günlük kira bedeli</p>
+      <p className="mt-2 text-xs text-muted">{tx('Günlük kira bedeli')}</p>
     </div>
   )
 }

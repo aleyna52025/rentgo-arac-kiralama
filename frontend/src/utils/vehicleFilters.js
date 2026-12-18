@@ -1,3 +1,5 @@
+import { tx } from '../i18n'
+
 export const FILTER_KEYS = [
   'age', 'category', 'body_type', 'transmission', 'fuel', 'min_price', 'max_price', 'min_seats', 'ordering', 'search',
   'start', 'end', 'pickup_branch', 'return_branch', 'page',
@@ -10,11 +12,11 @@ export const PRICE_MAX = 7000
 export const PRICE_STEP = 100
 
 export const SORT_OPTIONS = [
-  { value: '', label: 'Önerilen' },
-  { value: 'daily_price', label: 'Fiyat: düşükten yükseğe' },
-  { value: '-daily_price', label: 'Fiyat: yüksekten düşüğe' },
-  { value: '-year', label: 'Model yılı: yeniden eskiye' },
-  { value: 'brand', label: 'Marka: A-Z' },
+  { value: '', label: tx('Önerilen') },
+  { value: 'daily_price', label: tx('Fiyat: düşükten yükseğe') },
+  { value: '-daily_price', label: tx('Fiyat: yüksekten düşüğe') },
+  { value: '-year', label: tx('Model yılı: yeniden eskiye') },
+  { value: 'brand', label: tx('Marka: A-Z') },
 ]
 
 export function parseFilters(searchParams) {

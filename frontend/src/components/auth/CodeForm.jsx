@@ -3,12 +3,13 @@ import { MailCheck, RotateCw } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { Button, Input } from '../ui'
 import { parseApiError } from '../../utils/errors'
+import { tx } from '../../i18n'
 
 export const RESEND_SECONDS = 60
 const CODE_STYLE = { textAlign: 'center', fontSize: '1.5rem', fontWeight: 600, letterSpacing: '0.5em' }
 const RESET_CODES = new Set(['too_many_attempts', 'code_expired'])
 
-export default function CodeForm({ notice, onVerify, onResend, onError, initialCooldown = 0, beforeCode, afterCode, validate, submitLabel = 'Doğrula ve Devam Et' }) {
+export default function CodeForm({ notice, onVerify, onResend, onError, initialCooldown = 0, beforeCode, afterCode, validate, submitLabel = tx('Doğrula ve Devam Et') }) {
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -26,7 +27,7 @@ export default function CodeForm({ notice, onVerify, onResend, onError, initialC
     setError('')
     const invalid = validate?.('submit')
     if (invalid) return setError(invalid)
-    if (!/^\d{6}$/.test(code)) return setError('Kod 6 haneli olmalıdır.')
+    if (!/^\d{6}$/.test(code)) return setError(tx('Kod 6 haneli olmalıdır.'))
     setSubmitting(true)
     try {
       await onVerify(code)
@@ -47,7 +48,7 @@ export default function CodeForm({ notice, onVerify, onResend, onError, initialC
     setResending(true)
     try {
       await onResend()
-      toast.success('Yeni kod e-postanıza gönderildi.')
+      toast.success(tx('Yeni kod e-postanıza gönderildi.'))
       setCode('')
       setCooldown(RESEND_SECONDS)
     } catch (err) {
@@ -76,7 +77,7 @@ export default function CodeForm({ notice, onVerify, onResend, onError, initialC
 
       {beforeCode}
       <Input
-        label="Doğrulama kodu"
+        label={tx('Doğrulama kodu')}
         inputMode="numeric"
         autoComplete="one-time-code"
         placeholder="••••••"
@@ -91,7 +92,7 @@ export default function CodeForm({ notice, onVerify, onResend, onError, initialC
       <Button type="submit" size="lg" fullWidth loading={submitting} disabled={code.length !== 6}>{submitLabel}</Button>
       <Button type="button" variant="ghost" fullWidth onClick={resend} loading={resending} disabled={cooldown > 0}
         leftIcon={<RotateCw size={16} />}>
-        {cooldown > 0 ? `Kodu yeniden gönder (${cooldown} sn)` : 'Kodu yeniden gönder'}
+        {cooldown > 0 ? tx('Kodu yeniden gönder ({cooldown} sn)', { cooldown }) : tx('Kodu yeniden gönder')}
       </Button>
     </form>
   )

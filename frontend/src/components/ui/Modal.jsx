@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { cn } from '../../utils/cn'
+import { tx } from '../../i18n'
 
 const SIZES = { sm: 'max-w-md', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl' }
 const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
@@ -81,7 +82,7 @@ export default function Modal({ open, onClose, title, description, size = 'md', 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Kapat"
+            aria-label={tx('Kapat')}
             className="-mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-sm text-muted hover:bg-surface-alt hover:text-text"
           >
             <X size={20} />

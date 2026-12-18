@@ -5,6 +5,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from apps.accounts.permissions import IsAdmin
+from apps.core.i18n import translate
 
 from . import selectors, services
 from .filters import AvailableVehicleFilter, VehicleFilter
@@ -82,8 +83,8 @@ class VehicleViewSet(PublicReadAdminWriteViewSet):
         response = self.get_paginated_response(self.get_serializer(page, many=True).data)
         response.data["message"] = (
             None if response.data["count"]
-            else "Seçtiğiniz tarih aralığı ve kriterlere uygun müsait araç bulunamadı. "
-                 "Tarihleri veya filtreleri değiştirmeyi deneyin.")
+            else translate("Seçtiğiniz tarih aralığı ve kriterlere uygun müsait araç bulunamadı. "
+                           "Tarihleri veya filtreleri değiştirmeyi deneyin."))
         return response
 
 

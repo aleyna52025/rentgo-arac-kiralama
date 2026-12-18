@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion'
 import BookingPanel from '../booking/BookingPanel'
 import { pageLoad, stagger } from '../../styles/motion'
+import { tx } from '../../i18n'
 
 export default function HomeHero({ initial, onSubmit }) {
   return (
-    <section aria-label="Rezervasyon" className="relative">
+    <section aria-label={tx('Rezervasyon')} className="relative">
       <div className="relative h-[240px] overflow-hidden bg-[#171b21] sm:h-[340px] lg:h-[max(640px,calc(100svh-68px))]">
         <img
           src="/images/hero-arac.webp"
@@ -23,7 +24,7 @@ export default function HomeHero({ initial, onSubmit }) {
               animate="show"
               aria-hidden="true"
             >
-              Yola çıkmak için<br />tek adım kaldı
+              {tx('Yola çıkmak için')}<br />{tx('tek adım kaldı')}
             </motion.p>
           </div>
         </div>
@@ -38,8 +39,8 @@ export default function HomeHero({ initial, onSubmit }) {
             animate="show"
           >
             <motion.div variants={pageLoad} className="border-b border-border bg-white p-5 sm:rounded-md sm:border sm:p-6 sm:shadow-panel">
-              <h1 className="mb-1 text-[28px] font-bold text-text lg:text-[22px]">Araç Kiralama</h1>
-              <p className="mb-5 text-sm text-muted">Teslim alma yerini ve tarihleri seçin.</p>
+              <h1 className="mb-1 text-[28px] font-bold text-text lg:text-[22px]">{tx('Araç Kiralama')}</h1>
+              <p className="mb-5 text-sm text-muted">{tx('Teslim alma yerini ve tarihleri seçin.')}</p>
               <BookingPanel bare initial={initial} onSubmit={onSubmit} />
             </motion.div>
           </motion.div>

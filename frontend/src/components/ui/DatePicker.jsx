@@ -1,17 +1,19 @@
 import { forwardRef, useId } from 'react'
 import ReactDatePicker, { registerLocale } from 'react-datepicker'
-import { tr } from 'date-fns/locale'
+import { enGB, tr } from 'date-fns/locale'
 import { CalendarDays } from 'lucide-react'
 import 'react-datepicker/dist/react-datepicker.css'
 import { Field } from './Field'
 import { controlClass, describedBy } from './fieldStyles'
+import { lang, tx } from '../../i18n'
 
 registerLocale('tr', tr)
+registerLocale('en', enGB)
 
 const PORTAL_ID = 'datepicker-portal'
 
 const DatePicker = forwardRef(function DatePicker(
-  { label, error, hint, required, className, id: idProp, value, onChange, minDate, maxDate, placeholder = 'gg.aa.yyyy', disabled, selectsStart, selectsEnd, startDate, endDate, name, onBlur, ...pickerProps },
+  { label, error, hint, required, className, id: idProp, value, onChange, minDate, maxDate, placeholder = tx('gg.aa.yyyy'), disabled, selectsStart, selectsEnd, startDate, endDate, name, onBlur, ...pickerProps },
   ref,
 ) {
   const autoId = useId()
@@ -27,7 +29,7 @@ const DatePicker = forwardRef(function DatePicker(
           selected={value ?? null}
           onChange={(date) => onChange?.(date)}
           onBlur={onBlur}
-          locale="tr"
+          locale={lang}
           dateFormat="dd.MM.yyyy"
           placeholderText={placeholder}
           minDate={minDate}

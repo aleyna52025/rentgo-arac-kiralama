@@ -10,8 +10,9 @@ import { DRIVER_AGE_OPTIONS } from '../../utils/constants'
 import { searchDefaults } from '../../utils/searchDefaults'
 import { today, toApiDate } from '../../utils/format'
 import BranchCombobox from './BranchCombobox'
+import { tx } from '../../i18n'
 
-export default function BookingPanel({ initial, onSubmit, submitLabel = 'Araçları Göster', className, bare = false, compact = false }) {
+export default function BookingPanel({ initial, onSubmit, submitLabel = tx('Araçları Göster'), className, bare = false, compact = false }) {
   const { data: branches = [], isLoading } = useBranches()
   const defaults = useMemo(() => searchDefaults(initial), [initial])
 
@@ -40,7 +41,7 @@ export default function BookingPanel({ initial, onSubmit, submitLabel = 'Araçla
     <form
       onSubmit={submit}
       noValidate
-      aria-label="Araç arama formu"
+      aria-label={tx('Araç arama formu')}
       className={cn(!bare && 'rounded-md border border-border bg-white p-6 shadow-panel', className)}
     >
       <div className={cn('grid gap-4', compact && 'md:grid-cols-2 xl:grid-cols-4')}>
@@ -48,7 +49,7 @@ export default function BookingPanel({ initial, onSubmit, submitLabel = 'Araçla
           control={control}
           name="pickup_branch"
           render={({ field }) => (
-            <BranchCombobox label="Teslim Alma Yeri" branches={branches} loading={isLoading} value={field.value} onChange={field.onChange} error={errors.pickup_branch?.message} />
+            <BranchCombobox label={tx('Teslim Alma Yeri')} branches={branches} loading={isLoading} value={field.value} onChange={field.onChange} error={errors.pickup_branch?.message} />
           )}
         />
 
@@ -57,7 +58,7 @@ export default function BookingPanel({ initial, onSubmit, submitLabel = 'Araçla
             control={control}
             name="return_branch"
             render={({ field }) => (
-              <BranchCombobox label="İade Yeri" branches={branches} value={field.value} onChange={field.onChange} error={errors.return_branch?.message} />
+              <BranchCombobox label={tx('İade Yeri')} branches={branches} value={field.value} onChange={field.onChange} error={errors.return_branch?.message} />
             )}
           />
         )}
@@ -68,7 +69,7 @@ export default function BookingPanel({ initial, onSubmit, submitLabel = 'Araçla
             name="start"
             render={({ field }) => (
               <DatePicker
-                label="Başlangıç"
+                label={tx('Başlangıç')}
                 value={field.value}
                 minDate={today()}
                 selectsStart
@@ -88,7 +89,7 @@ export default function BookingPanel({ initial, onSubmit, submitLabel = 'Araçla
             name="end"
             render={({ field }) => (
               <DatePicker
-                label="Bitiş"
+                label={tx('Bitiş')}
                 value={field.value}
                 minDate={start ? addDays(start, 1) : addDays(today(), 1)}
                 selectsEnd
@@ -101,12 +102,12 @@ export default function BookingPanel({ initial, onSubmit, submitLabel = 'Araçla
           />
         </div>
 
-        <Select label="Sürücü Yaşı" options={DRIVER_AGE_OPTIONS} {...register('age')} />
+        <Select label={tx('Sürücü Yaşı')} options={DRIVER_AGE_OPTIONS} {...register('age')} />
       </div>
 
       <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-sm text-text">
         <input type="checkbox" className="h-4 w-4 rounded-sm accent-primary" {...register('same_return')} />
-        Aynı yere iade edeceğim
+        {tx('Aynı yere iade edeceğim')}
       </label>
 
       <Button type="submit" size="lg" fullWidth loading={isSubmitting} className="mt-5">

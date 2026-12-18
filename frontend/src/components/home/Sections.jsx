@@ -11,6 +11,7 @@ import { FAQ_ITEMS } from '../../data/faq'
 import { qk, useBranches, useCategories, useVehicleList } from '../../hooks/queries'
 import { ROUTES } from '../../utils/constants'
 import { formatDate } from '../../utils/format'
+import { tx } from '../../i18n'
 
 export function SectionHeading({ title, description, action, id }) {
   return (
@@ -30,8 +31,8 @@ export function CampaignStrip() {
       <Container>
         <SectionHeading
           id="camp-title"
-          title="Kampanyalar ve avantajlar"
-          action={<Link to={EXTRA_ROUTES.CAMPAIGNS} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">Tümünü gör <ArrowRight size={15} aria-hidden="true" /></Link>}
+          title={tx('Kampanyalar ve avantajlar')}
+          action={<Link to={EXTRA_ROUTES.CAMPAIGNS} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">{tx('Tümünü gör')} <ArrowRight size={15} aria-hidden="true" /></Link>}
         />
         <RevealGroup as="ul" className="grid gap-5 md:grid-cols-3">
           {CAMPAIGNS.slice(0, 3).map((c) => <CampaignCard key={c.id} campaign={c} />)}
@@ -46,7 +47,7 @@ export function CategoryCards() {
   return (
     <section className="bg-surface py-14" aria-labelledby="cat-title">
       <Container>
-        <SectionHeading id="cat-title" title="İhtiyacınıza uygun araç sınıfı" description="Bütçenize ve yolculuğunuza göre kategoriyi seçin." />
+        <SectionHeading id="cat-title" title={tx('İhtiyacınıza uygun araç sınıfı')} description={tx('Bütçenize ve yolculuğunuza göre kategoriyi seçin.')} />
         <RevealGroup as="ul" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {isLoading
             ? Array.from({ length: 4 }, (_, i) => <li key={i} className="h-36 animate-pulse rounded-md bg-surface-alt" aria-hidden="true" />)
@@ -56,13 +57,13 @@ export function CategoryCards() {
                     to={`${ROUTES.VEHICLES}?category=${c.id}`}
                     className="group flex h-full flex-col rounded-md border border-border bg-white p-5 shadow-card transition-colors hover:border-primary"
                   >
-                    <h3 className="text-lg font-semibold text-text">{c.name}</h3>
-                    <p className="mt-1 flex-1 text-sm text-muted">{c.description || 'Geniş araç seçenekleri'}</p>
+                    <h3 className="text-lg font-semibold text-text">{tx(c.name)}</h3>
+                    <p className="mt-1 flex-1 text-sm text-muted">{tx(c.description) || tx('Geniş araç seçenekleri')}</p>
                     <p className="mt-4 text-xs text-muted">
-                      {c.min_age}+ yaş{c.min_license_years > 0 ? ` · ${c.min_license_years}+ yıl ehliyet` : ''}
+                      {c.min_age}{tx('+ yaş')}{c.min_license_years > 0 ? tx(' · {min_license_years}+ yıl ehliyet', { min_license_years: c.min_license_years }) : ''}
                     </p>
                     <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                      Araçları gör <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                      {tx('Araçları gör')} <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </Link>
                 </RevealItem>
@@ -74,17 +75,17 @@ export function CategoryCards() {
 }
 
 const WHY = [
-  { icon: ShieldCheck, title: 'Tam kasko seçeneği', text: 'Ek hizmet olarak tam kaskoyu ekleyin, yolda içiniz rahat olsun.' },
-  { icon: Headphones, title: '7/24 destek', text: 'Her saat ulaşabileceğiniz destek ekibimiz yanınızda.' },
-  { icon: Tag, title: 'Şeffaf fiyat', text: 'Toplam tutarı rezervasyondan önce görürsünüz; gizli ücret yok.' },
-  { icon: BadgeCheck, title: 'Bakımlı filo', text: 'Araçlarımız düzenli bakımdan geçer ve teslimde kontrol edilir.' },
+  { icon: ShieldCheck, title: tx('Tam kasko seçeneği'), text: tx('Ek hizmet olarak tam kaskoyu ekleyin, yolda içiniz rahat olsun.') },
+  { icon: Headphones, title: '7/24 destek', text: tx('Her saat ulaşabileceğiniz destek ekibimiz yanınızda.') },
+  { icon: Tag, title: tx('Şeffaf fiyat'), text: tx('Toplam tutarı rezervasyondan önce görürsünüz; gizli ücret yok.') },
+  { icon: BadgeCheck, title: tx('Bakımlı filo'), text: tx('Araçlarımız düzenli bakımdan geçer ve teslimde kontrol edilir.') },
 ]
 
 export function WhyUs() {
   return (
     <section className="py-14" aria-labelledby="why-title">
       <Container>
-        <SectionHeading id="why-title" title="Neden RentGo?" />
+        <SectionHeading id="why-title" title={tx('Neden RentGo?')} />
         <RevealGroup as="ul" className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {WHY.map(({ icon: Icon, title, text }) => (
             <RevealItem as="li" key={title} className="flex gap-4">
@@ -102,16 +103,16 @@ export function WhyUs() {
 }
 
 const STEPS = [
-  { icon: Car, title: 'Aracınızı seçin', text: 'Şube ve tarihi belirleyin, müsait araçlar arasından size uygun olanı seçin.' },
-  { icon: CalendarCheck, title: 'Rezerve edin ve ödeyin', text: 'Ek hizmetleri ekleyin, kuponunuzu uygulayın, ödemenizi tamamlayın.' },
-  { icon: KeyRound, title: 'Anahtarı teslim alın', text: 'Onay sonrası seçtiğiniz şubede aracınızı teslim alın ve yola çıkın.' },
+  { icon: Car, title: tx('Aracınızı seçin'), text: tx('Şube ve tarihi belirleyin, müsait araçlar arasından size uygun olanı seçin.') },
+  { icon: CalendarCheck, title: tx('Rezerve edin ve ödeyin'), text: tx('Ek hizmetleri ekleyin, kuponunuzu uygulayın, ödemenizi tamamlayın.') },
+  { icon: KeyRound, title: tx('Anahtarı teslim alın'), text: tx('Onay sonrası seçtiğiniz şubede aracınızı teslim alın ve yola çıkın.') },
 ]
 
 export function Steps() {
   return (
     <section className="bg-surface py-14" aria-labelledby="steps-title">
       <Container>
-        <SectionHeading id="steps-title" title="3 adımda kiralama" />
+        <SectionHeading id="steps-title" title={tx('3 adımda kiralama')} />
         <RevealGroup as="ol" className="grid gap-8 md:grid-cols-3" gap={0.12}>
           {STEPS.map(({ icon: Icon, title, text }, i) => (
             <RevealItem as="li" key={title} className="relative">
@@ -138,9 +139,9 @@ export function BranchesPreview() {
       <Container>
         <SectionHeading
           id="branches-title"
-          title="Şubelerimiz"
-          description="Aracınızı size en yakın şubeden teslim alın, dilediğiniz şubeye bırakın."
-          action={<Button as={Link} to={EXTRA_ROUTES.BRANCHES} variant="outline" rightIcon={<ArrowRight size={16} />}>Tüm şubeler</Button>}
+          title={tx('Şubelerimiz')}
+          description={tx('Aracınızı size en yakın şubeden teslim alın, dilediğiniz şubeye bırakın.')}
+          action={<Button as={Link} to={EXTRA_ROUTES.BRANCHES} variant="outline" rightIcon={<ArrowRight size={16} />}>{tx('Tüm şubeler')}</Button>}
         />
         <RevealGroup as="ul" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {branches.slice(0, 4).map((b) => (
@@ -176,7 +177,7 @@ export function Testimonials() {
   return (
     <section className="bg-surface py-14" aria-labelledby="reviews-title">
       <Container>
-        <SectionHeading id="reviews-title" title="Müşterilerimiz ne diyor?" />
+        <SectionHeading id="reviews-title" title={tx('Müşterilerimiz ne diyor?')} />
         <RevealGroup as="ul" className="grid gap-5 md:grid-cols-3">
           {reviews.map((r) => (
             <RevealItem as="li" key={r.id} className="flex flex-col rounded-md border border-border bg-white p-6 shadow-card">
@@ -201,8 +202,8 @@ export function FaqPreview() {
       <Container className="max-w-4xl">
         <SectionHeading
           id="faq-title"
-          title="Merak edilenler"
-          action={<Button as={Link} to={ROUTES.FAQ} variant="outline" rightIcon={<ArrowRight size={16} />}>Tüm sorular</Button>}
+          title={tx('Merak edilenler')}
+          action={<Button as={Link} to={ROUTES.FAQ} variant="outline" rightIcon={<ArrowRight size={16} />}>{tx('Tüm sorular')}</Button>}
         />
         <Reveal>
           <Accordion items={FAQ_ITEMS.slice(0, 4)} />

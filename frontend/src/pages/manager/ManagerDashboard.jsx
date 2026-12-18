@@ -7,6 +7,7 @@ import { EmptyState, ErrorState, PageHeader, ReservationStatusBadge, Seo, Skelet
 import { useAuth } from '../../hooks/useAuth'
 import { ROUTES } from '../../utils/constants'
 import { formatDate, formatDateTime, fullName } from '../../utils/format'
+import { tx } from '../../i18n'
 
 export default function ManagerDashboard() {
   const { user } = useAuth()
@@ -20,40 +21,40 @@ export default function ManagerDashboard() {
 
   return (
     <>
-      <Seo title="Şube Özeti" noIndex />
+      <Seo title={tx('Şube Özeti')} noIndex />
       <PageHeader
-        title="Şube Özeti"
-        description={branch ? `${branch.name}, ${branch.city} · Hoş geldiniz, ${fullName(user)}` : `Hoş geldiniz, ${fullName(user)}`}
+        title={tx('Şube Özeti')}
+        description={branch ? tx('{name}, {city} · Hoş geldiniz, {user}', { name: branch.name, city: branch.city, user: fullName(user) }) : tx('Hoş geldiniz, {user}', { user: fullName(user) })}
       />
 
       {s?.pending_vehicle_applications > 0 && (
         <Link to={ROUTES.MANAGER_APPLICATIONS} className="mb-4 flex items-center justify-between gap-3 rounded-md border border-primary/30 bg-primary-soft px-5 py-3.5 text-sm text-text transition-colors hover:border-primary">
-          <span className="flex items-center gap-3"><CarTaxiFront size={20} className="shrink-0 text-primary" aria-hidden="true" /><span><strong>{s.pending_vehicle_applications} araç başvurusu</strong> incelemenizi bekliyor.</span></span>
-          <span className="inline-flex items-center gap-1 font-semibold text-primary">İncele <ArrowRight size={14} aria-hidden="true" /></span>
+          <span className="flex items-center gap-3"><CarTaxiFront size={20} className="shrink-0 text-primary" aria-hidden="true" /><span><strong>{s.pending_vehicle_applications} {tx('araç başvurusu')}</strong> {tx('incelemenizi bekliyor.')}</span></span>
+          <span className="inline-flex items-center gap-1 font-semibold text-primary">{tx('İncele')} <ArrowRight size={14} aria-hidden="true" /></span>
         </Link>
       )}
 
       {stats.isError ? (
-        <ErrorState error={stats.error} onRetry={stats.refetch} title="Özet yüklenemedi" />
+        <ErrorState error={stats.error} onRetry={stats.refetch} title={tx('Özet yüklenemedi')} />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {stats.isLoading ? Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="h-28" />) : (
             <>
-              <StatTile label="Onay bekleyen" value={by.pending} accent hint="Yeni rezervasyon talepleri" to={`${ROUTES.MANAGER_RESERVATIONS}?durum=pending`} />
-              <StatTile label="Bugün teslim edilecek" value={s.pickups_today} accent hint="Onaylı, alış günü bugün" to={`${ROUTES.MANAGER_RESERVATIONS}?durum=approved`} />
-              <StatTile label="Bugün iade alınacak" value={s.returns_today} accent hint="Kirada, iade günü bugün" to={`${ROUTES.MANAGER_RESERVATIONS}?durum=delivered`} />
-              <StatTile label="Yanıt bekleyen mesaj" value={s.unanswered_messages} accent hint={`Toplam ${s.total_messages} mesaj`} to={ROUTES.MANAGER_MESSAGES} />
-              <StatTile label="Onaylandı" value={by.approved} hint="Teslim bekliyor" />
-              <StatTile label="Kirada" value={by.delivered} hint="Müşteride olan araçlar" />
-              <StatTile label="Tamamlandı" value={by.completed} />
-              <StatTile label="İptal" value={by.cancelled} />
+              <StatTile label={tx('Onay bekleyen')} value={by.pending} accent hint={tx('Yeni rezervasyon talepleri')} to={`${ROUTES.MANAGER_RESERVATIONS}?durum=pending`} />
+              <StatTile label={tx('Bugün teslim edilecek')} value={s.pickups_today} accent hint={tx('Onaylı, alış günü bugün')} to={`${ROUTES.MANAGER_RESERVATIONS}?durum=approved`} />
+              <StatTile label={tx('Bugün iade alınacak')} value={s.returns_today} accent hint={tx('Kirada, iade günü bugün')} to={`${ROUTES.MANAGER_RESERVATIONS}?durum=delivered`} />
+              <StatTile label={tx('Yanıt bekleyen mesaj')} value={s.unanswered_messages} accent hint={tx('Toplam {total_messages} mesaj', { total_messages: s.total_messages })} to={ROUTES.MANAGER_MESSAGES} />
+              <StatTile label={tx('Onaylandı')} value={by.approved} hint={tx('Teslim bekliyor')} />
+              <StatTile label={tx('Kirada')} value={by.delivered} hint={tx('Müşteride olan araçlar')} />
+              <StatTile label={tx('Tamamlandı')} value={by.completed} />
+              <StatTile label={tx('İptal')} value={by.cancelled} />
             </>
           )}
         </div>
       )}
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-        <PanelCard title="Son rezervasyonlar" action={<Link to={ROUTES.MANAGER_RESERVATIONS} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">Tümü <ArrowRight size={14} aria-hidden="true" /></Link>}>
+        <PanelCard title={tx('Son rezervasyonlar')} action={<Link to={ROUTES.MANAGER_RESERVATIONS} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">{tx('Tümü')} <ArrowRight size={14} aria-hidden="true" /></Link>}>
           {recent.isLoading ? <div className="p-5"><Skeleton className="h-40" /></div> : recent.data?.results.length ? (
             <ul className="divide-y divide-border">
               {recent.data.results.map((r) => (
@@ -66,10 +67,10 @@ export default function ManagerDashboard() {
                 </li>
               ))}
             </ul>
-          ) : <EmptyState title="Henüz rezervasyon yok" description="Şubenize ait rezervasyonlar burada listelenir." className="m-5 border-0" />}
+          ) : <EmptyState title={tx('Henüz rezervasyon yok')} description={tx('Şubenize ait rezervasyonlar burada listelenir.')} className="m-5 border-0" />}
         </PanelCard>
 
-        <PanelCard title="Yanıt bekleyen mesajlar" action={<Link to={ROUTES.MANAGER_MESSAGES} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">Mesajlar <ArrowRight size={14} aria-hidden="true" /></Link>}>
+        <PanelCard title={tx('Yanıt bekleyen mesajlar')} action={<Link to={ROUTES.MANAGER_MESSAGES} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">{tx('Mesajlar')} <ArrowRight size={14} aria-hidden="true" /></Link>}>
           {inbox.isLoading ? <div className="p-5"><Skeleton className="h-40" /></div> : inbox.data?.results.length ? (
             <ul className="divide-y divide-border">
               {inbox.data.results.map((m) => (
@@ -82,7 +83,7 @@ export default function ManagerDashboard() {
                 </li>
               ))}
             </ul>
-          ) : <EmptyState title="Bekleyen mesaj yok" description="Tüm mesajlar yanıtlandı." className="m-5 border-0" />}
+          ) : <EmptyState title={tx('Bekleyen mesaj yok')} description={tx('Tüm mesajlar yanıtlandı.')} className="m-5 border-0" />}
         </PanelCard>
       </div>
     </>

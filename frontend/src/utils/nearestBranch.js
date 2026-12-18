@@ -1,3 +1,5 @@
+import { tx } from '../i18n'
+
 export const BRANCH_COORDS = {
   'İstanbul Havalimanı': [41.2753, 28.7519],
   Kadıköy: [40.9862, 29.027],
@@ -26,12 +28,12 @@ export function nearestBranch(branches = [], position) {
 export function currentPosition() {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
-      reject(new Error('Tarayıcınız konum özelliğini desteklemiyor.'))
+      reject(new Error(tx('Tarayıcınız konum özelliğini desteklemiyor.')))
       return
     }
     navigator.geolocation.getCurrentPosition(
       (p) => resolve([p.coords.latitude, p.coords.longitude]),
-      () => reject(new Error('Konumunuza erişilemedi. Şubeyi listeden seçebilirsiniz.')),
+      () => reject(new Error(tx('Konumunuza erişilemedi. Şubeyi listeden seçebilirsiniz.'))),
       { timeout: 10000, maximumAge: 600000 },
     )
   })

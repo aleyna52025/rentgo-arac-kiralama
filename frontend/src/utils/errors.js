@@ -1,6 +1,7 @@
 import toast from 'react-hot-toast'
+import { tx } from '../i18n'
 
-const NETWORK_MESSAGE = 'Sunucuya ulaşılamıyor. İnternet bağlantınızı kontrol edip tekrar deneyin.'
+const NETWORK_MESSAGE = tx('Sunucuya ulaşılamıyor. İnternet bağlantınızı kontrol edip tekrar deneyin.')
 
 export function parseApiError(error) {
   const response = error?.response
@@ -17,7 +18,7 @@ export function parseApiError(error) {
   }
   let message = isJson && data.detail ? String(data.detail) : ''
   if (!message) {
-    message = response.status >= 500 ? 'Sunucuda beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.' : 'İşlem tamamlanamadı.'
+    message = response.status >= 500 ? tx('Sunucuda beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.') : tx('İşlem tamamlanamadı.')
   }
   return {
     status: response.status,

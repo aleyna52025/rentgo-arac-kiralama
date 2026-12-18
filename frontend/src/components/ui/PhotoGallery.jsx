@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import Modal from './Modal'
 import { formatDateTime } from '../../utils/format'
+import { tx } from '../../i18n'
 
 const STAGES = [
-  { key: 'delivery', title: 'Teslim anı' },
-  { key: 'return', title: 'İade anı' },
+  { key: 'delivery', title: tx('Teslim anı') },
+  { key: 'return', title: tx('İade anı') },
 ]
 
 export default function PhotoGallery({ photos = [], className }) {
@@ -22,7 +23,7 @@ export default function PhotoGallery({ photos = [], className }) {
               {list.map((p, i) => (
                 <li key={p.id}>
                   <button type="button" onClick={() => setOpen(p)} className="block h-20 w-28 overflow-hidden rounded-sm border border-border bg-surface focus-visible:ring-2 focus-visible:ring-primary"
-                    aria-label={`${title} fotoğrafı ${i + 1}, büyüt`}>
+                    aria-label={tx('{title} fotoğrafı {v2}, büyüt', { title, v2: i + 1 })}>
                     <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover" />
                   </button>
                 </li>
@@ -32,8 +33,8 @@ export default function PhotoGallery({ photos = [], className }) {
         )
       })}
       <Modal open={Boolean(open)} onClose={() => setOpen(null)} size="xl"
-        title={open ? `${open.stage_display} fotoğrafı` : ''} description={open ? formatDateTime(open.created_at) : ''}>
-        {open && <img src={open.image} alt={`${open.stage_display} anında araç`} className="max-h-[70vh] w-full rounded-sm object-contain" />}
+        title={open ? tx('{stage_display} fotoğrafı', { stage_display: tx(open.stage_display) }) : ''} description={open ? formatDateTime(open.created_at) : ''}>
+        {open && <img src={open.image} alt={tx('{stage_display} anında araç', { stage_display: tx(open.stage_display) })} className="max-h-[70vh] w-full rounded-sm object-contain" />}
       </Modal>
     </div>
   )

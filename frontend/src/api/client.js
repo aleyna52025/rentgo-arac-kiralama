@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { lang } from '../i18n'
 import { tokenStore } from './tokenStore'
 
 export const API_URL = (import.meta.env?.VITE_API_URL || 'http://localhost:8000/api/v1').replace(/\/$/, '')
@@ -7,11 +8,11 @@ export const AUTH_LOGOUT_EVENT = 'auth:logout'
 
 export const api = axios.create({
   baseURL: API_URL,
-  headers: { Accept: 'application/json' },
+  headers: { Accept: 'application/json', 'Accept-Language': lang },
   timeout: 20000,
 })
 
-export const refreshClient = axios.create({ baseURL: API_URL, timeout: 20000 })
+export const refreshClient = axios.create({ baseURL: API_URL, headers: { 'Accept-Language': lang }, timeout: 20000 })
 
 const AUTH_PATHS = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/verify-email', '/auth/resend-verification', '/auth/password-reset']
 const isAuthPath = (url = '') => AUTH_PATHS.some((p) => url.includes(p))

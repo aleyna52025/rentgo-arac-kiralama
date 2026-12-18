@@ -1,4 +1,5 @@
 import { cn } from '../../utils/cn'
+import { tx } from '../../i18n'
 
 export function Skeleton({ className }) {
   return <div aria-hidden="true" className={cn('animate-pulse rounded-sm bg-surface-alt', className)} />
@@ -27,7 +28,7 @@ export function VehicleCardSkeleton() {
 
 export function TableSkeleton({ rows = 6, cols = 5 }) {
   return (
-    <div className="space-y-2 p-4" role="status" aria-label="Tablo yükleniyor">
+    <div className="space-y-2 p-4" role="status" aria-label={tx('Tablo yükleniyor')}>
       {Array.from({ length: rows }, (_, r) => (
         <div key={r} className="flex gap-4">
           {Array.from({ length: cols }, (_, c) => (

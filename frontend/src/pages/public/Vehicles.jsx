@@ -11,6 +11,7 @@ import { PAGE_SIZE, ROUTES } from '../../utils/constants'
 import { formatDate } from '../../utils/format'
 import { pageCountOf } from '../../utils/pagination'
 import { activeFilterCount, hasTripDates, tripQuery } from '../../utils/vehicleFilters'
+import { tx } from '../../i18n'
 
 export default function Vehicles() {
   const { filters, setFilters, clearFilters } = useUrlFilters()
@@ -31,17 +32,17 @@ export default function Vehicles() {
 
   return (
     <>
-      <Seo title="Araçlarımız" description="Müsait araçları filtreleyin, fiyatları karşılaştırın ve hemen rezerve edin." />
+      <Seo title={tx('Araçlarımız')} description={tx('Müsait araçları filtreleyin, fiyatları karşılaştırın ve hemen rezerve edin.')} />
       <PageBanner
-        title="Araçlarımız"
-        description={dated ? `${formatDate(start)} – ${formatDate(end)} tarihleri için müsait araçlar` : 'Tarih seçerek yalnızca müsait araçları görebilirsiniz.'}
-        breadcrumbs={[{ label: 'Ana sayfa', to: ROUTES.HOME }, { label: 'Araçlarımız' }]}
+        title={tx('Araçlarımız')}
+        description={dated ? tx('{start} – {end} tarihleri için müsait araçlar', { start: formatDate(start), end: formatDate(end) }) : tx('Tarih seçerek yalnızca müsait araçları görebilirsiniz.')}
+        breadcrumbs={[{ label: tx('Ana sayfa'), to: ROUTES.HOME }, { label: tx('Araçlarımız') }]}
       >
         <div className="mt-6">
-          <BookingPanel compact initial={trip} onSubmit={setFilters} submitLabel={dated ? 'Güncelle' : 'Müsait Araçları Göster'} />
+          <BookingPanel compact initial={trip} onSubmit={setFilters} submitLabel={dated ? tx('Güncelle') : tx('Müsait Araçları Göster')} />
           {dated && (
             <button type="button" className="mt-3 text-sm font-semibold text-primary hover:underline" onClick={clearTrip}>
-              Tarih seçimini kaldır
+              {tx('Tarih seçimini kaldır')}
             </button>
           )}
         </div>
@@ -49,35 +50,35 @@ export default function Vehicles() {
 
       <Container className="py-10">
         <div className="grid gap-8 lg:grid-cols-[17rem_1fr]">
-          <aside className="hidden lg:block" aria-label="Filtreler">
+          <aside className="hidden lg:block" aria-label={tx('Filtreler')}>
             <div className="sticky top-24 rounded-md border border-border bg-white p-5 shadow-card">
               <VehicleFilters filters={filters} categories={categories} onChange={setFilters} onClear={clearFilters} />
             </div>
           </aside>
 
-          <section aria-label="Araç listesi" aria-busy={isFetching}>
+          <section aria-label={tx('Araç listesi')} aria-busy={isFetching}>
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-muted" aria-live="polite">
-                {isLoading ? 'Araçlar yükleniyor…' : <><strong className="text-text">{data?.count ?? 0}</strong> araç bulundu</>}
+                {isLoading ? tx('Araçlar yükleniyor…') : <><strong className="text-text">{data?.count ?? 0}</strong> {tx('araç bulundu')}</>}
               </p>
               <Button variant="outline" size="sm" className="lg:hidden" onClick={() => setDrawer(true)} leftIcon={<SlidersHorizontal size={16} />}>
-                Filtrele{filterCount > 0 && <Badge tone="accent" className="ml-1">{filterCount}</Badge>}
+                {tx('Filtrele')}{filterCount > 0 && <Badge tone="accent" className="ml-1">{filterCount}</Badge>}
               </Button>
             </div>
 
             {isError ? (
-              <ErrorState onRetry={refetch} title="Araçlar yüklenemedi" message={firstErrorMessage(error)} />
+              <ErrorState onRetry={refetch} title={tx('Araçlar yüklenemedi')} message={firstErrorMessage(error)} />
             ) : isLoading ? (
               <div className="space-y-4">{Array.from({ length: 4 }, (_, i) => <VehicleCardSkeleton key={i} />)}</div>
             ) : data.results.length === 0 ? (
               <EmptyState
                 icon={SearchX}
-                title="Aramanıza uygun araç bulunamadı"
-                description={data.message ?? 'Filtreleri değiştirip tekrar deneyebilirsiniz.'}
+                title={tx('Aramanıza uygun araç bulunamadı')}
+                description={data.message ?? tx('Filtreleri değiştirip tekrar deneyebilirsiniz.')}
                 action={
                   <div className="flex flex-wrap justify-center gap-3">
-                    {filterCount > 0 && <Button onClick={clearFilters}>Filtreleri temizle</Button>}
-                    {dated && <Button variant="outline" onClick={clearTrip}>Tarih seçimini kaldır</Button>}
+                    {filterCount > 0 && <Button onClick={clearFilters}>{tx('Filtreleri temizle')}</Button>}
+                    {dated && <Button variant="outline" onClick={clearTrip}>{tx('Tarih seçimini kaldır')}</Button>}
                   </div>
                 }
               />
@@ -92,8 +93,8 @@ export default function Vehicles() {
           </section>
         </div>
 
-        <Modal open={drawer} onClose={() => setDrawer(false)} title="Filtreler" size="md"
-          footer={<Button fullWidth onClick={() => setDrawer(false)}>{data ? `${data.count} aracı göster` : 'Sonuçları göster'}</Button>}>
+        <Modal open={drawer} onClose={() => setDrawer(false)} title={tx('Filtreler')} size="md"
+          footer={<Button fullWidth onClick={() => setDrawer(false)}>{data ? tx('{count} aracı göster', { count: data.count }) : tx('Sonuçları göster')}</Button>}>
           <VehicleFilters filters={filters} categories={categories} onChange={setFilters} onClear={clearFilters} />
         </Modal>
       </Container>

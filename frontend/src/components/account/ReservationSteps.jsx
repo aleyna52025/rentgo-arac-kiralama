@@ -1,12 +1,13 @@
 import { Check, X } from 'lucide-react'
 import { cn } from '../../utils/cn'
 import { RESERVATION_STATUS } from '../../utils/constants'
+import { tx } from '../../i18n'
 
 const STEPS = [
-  { status: RESERVATION_STATUS.PENDING, label: 'Talep alındı', hint: 'Şube onayı bekleniyor' },
-  { status: RESERVATION_STATUS.APPROVED, label: 'Onaylandı', hint: 'Araç sizin için ayrıldı' },
-  { status: RESERVATION_STATUS.DELIVERED, label: 'Teslim edildi', hint: 'Araç sizde' },
-  { status: RESERVATION_STATUS.COMPLETED, label: 'Tamamlandı', hint: 'Araç iade alındı' },
+  { status: RESERVATION_STATUS.PENDING, label: tx('Talep alındı'), hint: tx('Şube onayı bekleniyor') },
+  { status: RESERVATION_STATUS.APPROVED, label: tx('Onaylandı'), hint: tx('Araç sizin için ayrıldı') },
+  { status: RESERVATION_STATUS.DELIVERED, label: tx('Teslim edildi'), hint: tx('Araç sizde') },
+  { status: RESERVATION_STATUS.COMPLETED, label: tx('Tamamlandı'), hint: tx('Araç iade alındı') },
 ]
 
 export default function ReservationSteps({ status, rejectReason }) {
@@ -15,15 +16,15 @@ export default function ReservationSteps({ status, rejectReason }) {
       <div className="flex items-start gap-3 rounded-sm border border-danger/25 bg-danger-soft p-4">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-danger text-white"><X size={16} aria-hidden="true" /></span>
         <div>
-          <p className="font-semibold text-text">Rezervasyon iptal edildi</p>
-          <p className="mt-0.5 text-sm text-muted">{rejectReason ? `Şube açıklaması: ${rejectReason}` : 'Bu rezervasyon artık geçerli değil.'}</p>
+          <p className="font-semibold text-text">{tx('Rezervasyon iptal edildi')}</p>
+          <p className="mt-0.5 text-sm text-muted">{rejectReason ? tx('Şube açıklaması: {rejectReason}', { rejectReason }) : tx('Bu rezervasyon artık geçerli değil.')}</p>
         </div>
       </div>
     )
   }
   const current = STEPS.findIndex((s) => s.status === status)
   return (
-    <ol className="grid gap-4 sm:grid-cols-4" aria-label="Rezervasyon durumu">
+    <ol className="grid gap-4 sm:grid-cols-4" aria-label={tx('Rezervasyon durumu')}>
       {STEPS.map((step, i) => {
         const done = i <= current
         return (

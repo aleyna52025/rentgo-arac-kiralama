@@ -8,8 +8,10 @@ import { cn } from '../../utils/cn'
 import { ROLES, ROUTES, homeForRole } from '../../utils/constants'
 import { DURATION, EASE } from '../../styles/motion'
 import AccountMenu from './AccountMenu'
+import LanguageSwitch from './LanguageSwitch'
 import Logo from './Logo'
 import { MAIN_LINKS } from './siteNav'
+import { tx } from '../../i18n'
 
 function MobileMenu({ open, onClose }) {
   const { isAuthenticated, role, logout } = useAuth()
@@ -21,7 +23,7 @@ function MobileMenu({ open, onClose }) {
           id="mobile-menu"
           role="dialog"
           aria-modal="true"
-          aria-label="Menü"
+          aria-label={tx('Menü')}
           className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-white md:hidden"
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -30,29 +32,30 @@ function MobileMenu({ open, onClose }) {
         >
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-5">
             <Logo />
-            <button type="button" onClick={onClose} aria-label="Menüyü kapat" className="flex h-10 w-10 items-center justify-center rounded-sm hover:bg-surface"><X size={24} /></button>
+            <LanguageSwitch className="ml-auto mr-3" />
+            <button type="button" onClick={onClose} aria-label={tx('Menüyü kapat')} className="flex h-10 w-10 items-center justify-center rounded-sm hover:bg-surface"><X size={24} /></button>
           </div>
-          <nav aria-label="Mobil menü" className="flex-1 px-5 py-2">
+          <nav aria-label={tx('Mobil menü')} className="flex-1 px-5 py-2">
             {MAIN_LINKS.map((l) => (
               <NavLink key={l.label} to={l.to} end={l.end} className={({ isActive }) => cn(row, isActive && 'text-primary')} onClick={onClose}>{l.label}</NavLink>
             ))}
-            {isAuthenticated && role === ROLES.CUSTOMER && <Link to={ROUTES.MY_RESERVATIONS} className={row} onClick={onClose}>Rezervasyonlarım</Link>}
-            {isAuthenticated && role === ROLES.OWNER && <Link to={ROUTES.OWNER} className={row} onClick={onClose}>Araç Sahibi Paneli</Link>}
-            {isAuthenticated && role === ROLES.STAFF && <Link to={ROUTES.STAFF} className={row} onClick={onClose}>Personel Paneli</Link>}
-            {isAuthenticated && role === ROLES.MANAGER && <Link to={ROUTES.MANAGER} className={row} onClick={onClose}>Şube Paneli</Link>}
-            {isAuthenticated && role === ROLES.ADMIN && <Link to={ROUTES.ADMIN} className={row} onClick={onClose}>Yönetim Paneli</Link>}
-            <Link to={ROUTES.CONTACT} className={row} onClick={onClose}>İletişim</Link>
+            {isAuthenticated && role === ROLES.CUSTOMER && <Link to={ROUTES.MY_RESERVATIONS} className={row} onClick={onClose}>{tx('Rezervasyonlarım')}</Link>}
+            {isAuthenticated && role === ROLES.OWNER && <Link to={ROUTES.OWNER} className={row} onClick={onClose}>{tx('Araç Sahibi Paneli')}</Link>}
+            {isAuthenticated && role === ROLES.STAFF && <Link to={ROUTES.STAFF} className={row} onClick={onClose}>{tx('Personel Paneli')}</Link>}
+            {isAuthenticated && role === ROLES.MANAGER && <Link to={ROUTES.MANAGER} className={row} onClick={onClose}>{tx('Şube Paneli')}</Link>}
+            {isAuthenticated && role === ROLES.ADMIN && <Link to={ROUTES.ADMIN} className={row} onClick={onClose}>{tx('Yönetim Paneli')}</Link>}
+            <Link to={ROUTES.CONTACT} className={row} onClick={onClose}>{tx('İletişim')}</Link>
           </nav>
           <div className="space-y-3 border-t border-border px-5 py-5">
             {isAuthenticated ? (
               <>
-                <Button as={Link} to={ROUTES.PROFILE} variant="outline" fullWidth onClick={onClose}>Profilim</Button>
-                <Button variant="ghost" fullWidth onClick={() => { onClose(); logout() }}>Çıkış Yap</Button>
+                <Button as={Link} to={ROUTES.PROFILE} variant="outline" fullWidth onClick={onClose}>{tx('Profilim')}</Button>
+                <Button variant="ghost" fullWidth onClick={() => { onClose(); logout() }}>{tx('Çıkış Yap')}</Button>
               </>
             ) : (
               <>
-                <Button as={Link} to={ROUTES.LOGIN} fullWidth onClick={onClose}>Giriş Yap</Button>
-                <Button as={Link} to={ROUTES.REGISTER} variant="outline" fullWidth onClick={onClose}>Üye Ol</Button>
+                <Button as={Link} to={ROUTES.LOGIN} fullWidth onClick={onClose}>{tx('Giriş Yap')}</Button>
+                <Button as={Link} to={ROUTES.REGISTER} variant="outline" fullWidth onClick={onClose}>{tx('Üye Ol')}</Button>
               </>
             )}
           </div>
@@ -82,7 +85,7 @@ export default function SiteHeader() {
   return (
     <>
       <header className={cn('sticky top-0 z-50 bg-white transition-shadow duration-200', scrolled ? 'shadow-nav' : 'border-b border-border')}>
-        <nav aria-label="Ana menü" className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-6 px-5 md:px-6">
+        <nav aria-label={tx('Ana menü')} className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-6 px-5 md:px-6">
           <Logo />
 
           <ul className="hidden items-center gap-1 lg:flex">
@@ -105,7 +108,8 @@ export default function SiteHeader() {
           </ul>
 
           <div className="flex items-center gap-3">
-            <Button as={Link} to={reservationTo} state={reservationState} variant="brandOutline" size="sm" className={cn('whitespace-nowrap max-md:hidden', !isAuthenticated && 'lg:max-xl:hidden')}>Rezervasyonum</Button>
+            <LanguageSwitch />
+            <Button as={Link} to={reservationTo} state={reservationState} variant="brandOutline" size="sm" className={cn('whitespace-nowrap max-md:hidden', !isAuthenticated && 'lg:max-xl:hidden')}>{tx('Rezervasyonum')}</Button>
             <div className="hidden items-center gap-1 md:flex">
               {isLoading ? (
                 <span className="h-10 w-24 animate-pulse rounded-sm bg-surface" aria-hidden="true" />
@@ -113,8 +117,8 @@ export default function SiteHeader() {
                 <AccountMenu />
               ) : (
                 <>
-                  <Link to={ROUTES.LOGIN} className="whitespace-nowrap px-3 py-2 text-[15px] font-medium text-text transition-colors hover:text-primary">Giriş Yap</Link>
-                  <Button as={Link} to={ROUTES.REGISTER} size="sm" className="whitespace-nowrap">Üye Ol</Button>
+                  <Link to={ROUTES.LOGIN} className="whitespace-nowrap px-3 py-2 text-[15px] font-medium text-text transition-colors hover:text-primary">{tx('Giriş Yap')}</Link>
+                  <Button as={Link} to={ROUTES.REGISTER} size="sm" className="whitespace-nowrap">{tx('Üye Ol')}</Button>
                 </>
               )}
             </div>
@@ -122,7 +126,7 @@ export default function SiteHeader() {
               type="button"
               className="flex h-10 w-10 items-center justify-center rounded-sm text-text hover:bg-surface md:hidden"
               onClick={() => setOpenAt(open ? null : pathname)}
-              aria-label="Menüyü aç"
+              aria-label={tx('Menüyü aç')}
               aria-expanded={open}
               aria-controls="mobile-menu"
             >

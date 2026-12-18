@@ -4,33 +4,34 @@ import { BRAND } from '../../config/brand'
 import { ROUTES } from '../../utils/constants'
 import Logo from './Logo'
 import { EXTRA_ROUTES } from './siteNav'
+import { tx } from '../../i18n'
 
 const COLUMNS = [
   {
-    title: 'Kiralama',
+    title: tx('Kiralama'),
     links: [
-      { to: ROUTES.VEHICLES, label: 'Filomuz' },
-      { to: EXTRA_ROUTES.CAMPAIGNS, label: 'Kampanyalar' },
-      { to: EXTRA_ROUTES.BRANCHES, label: 'Şubeler' },
-      { to: ROUTES.TERMS, label: 'Kiralama Koşulları' },
+      { to: ROUTES.VEHICLES, label: tx('Filomuz') },
+      { to: EXTRA_ROUTES.CAMPAIGNS, label: tx('Kampanyalar') },
+      { to: EXTRA_ROUTES.BRANCHES, label: tx('Şubeler') },
+      { to: ROUTES.TERMS, label: tx('Kiralama Koşulları') },
     ],
   },
   {
-    title: 'Kurumsal',
+    title: tx('Kurumsal'),
     links: [
-      { to: ROUTES.ABOUT, label: 'Hakkımızda' },
-      { to: EXTRA_ROUTES.CORPORATE, label: 'Kurumsal Kiralama' },
-      { to: ROUTES.OWNER_PROGRAM, label: 'Aracını Kiraya Ver' },
-      { to: ROUTES.FAQ, label: 'Yardım' },
-      { to: ROUTES.CONTACT, label: 'İletişim' },
+      { to: ROUTES.ABOUT, label: tx('Hakkımızda') },
+      { to: EXTRA_ROUTES.CORPORATE, label: tx('Kurumsal Kiralama') },
+      { to: ROUTES.OWNER_PROGRAM, label: tx('Aracını Kiraya Ver') },
+      { to: ROUTES.FAQ, label: tx('Yardım') },
+      { to: ROUTES.CONTACT, label: tx('İletişim') },
     ],
   },
   {
-    title: 'Yasal',
+    title: tx('Yasal'),
     links: [
-      { to: ROUTES.KVKK, label: 'KVKK Aydınlatma Metni' },
-      { to: ROUTES.PRIVACY, label: 'Gizlilik Politikası' },
-      { to: ROUTES.TERMS, label: 'Kullanım Koşulları' },
+      { to: ROUTES.KVKK, label: tx('KVKK Aydınlatma Metni') },
+      { to: ROUTES.PRIVACY, label: tx('Gizlilik Politikası') },
+      { to: ROUTES.TERMS, label: tx('Kullanım Koşulları') },
     ],
   },
 ]
@@ -44,12 +45,12 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-            Şeffaf fiyat, tam kasko seçeneği ve 7/24 destekle yolculuğunuza hemen başlayın.
+            {tx('Şeffaf fiyat, tam kasko seçeneği ve 7/24 destekle yolculuğunuza hemen başlayın.')}
           </p>
           <address className="mt-5 space-y-2 text-sm not-italic text-text">
             <p className="flex items-center gap-2.5"><Phone size={15} className="text-muted" aria-hidden="true" /> {BRAND.phone}</p>
             <p className="flex items-center gap-2.5"><Mail size={15} className="text-muted" aria-hidden="true" /> {BRAND.email}</p>
-            <p className="flex items-center gap-2.5"><MapPin size={15} className="text-muted" aria-hidden="true" /> İstanbul, Türkiye</p>
+            <p className="flex items-center gap-2.5"><MapPin size={15} className="text-muted" aria-hidden="true" /> {tx('İstanbul, Türkiye')}</p>
           </address>
         </div>
         {COLUMNS.map((col) => (
@@ -67,7 +68,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-border bg-white">
         <p className="mx-auto max-w-site px-5 py-4 text-xs text-muted md:px-6">
-          © {YEAR} {BRAND.legalName}. Tüm hakları saklıdır.
+          © {YEAR} {BRAND.legalName}{tx('. Tüm hakları saklıdır.')}
         </p>
       </div>
     </footer>

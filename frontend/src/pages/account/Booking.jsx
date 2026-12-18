@@ -14,11 +14,12 @@ import { useBranches, useExtraServices, useQuote, useVehicle, useVehicleAvailabi
 import { cn } from '../../utils/cn'
 import { PAYMENT_METHOD, ROUTES, VEHICLE_STATUS } from '../../utils/constants'
 import { firstErrorMessage, parseApiError } from '../../utils/errors'
-import { formatDate, formatPrice, fromApiDate, toApiDate, today } from '../../utils/format'
+import { formatDate, formatPercent, formatPrice, fromApiDate, toApiDate, today } from '../../utils/format'
 import { vehiclePhoto } from '../../utils/vehiclePhotos'
+import { enOnly, tx } from '../../i18n'
 
-const STEPS = ['Tarih ve şube', 'Ek hizmetler', 'Özet', 'Ödeme']
-const UNIT_LABELS = { daily: 'günlük', weekly: 'haftalık', monthly: 'aylık' }
+const STEPS = [tx('Tarih ve şube'), tx('Ek hizmetler'), tx('Özet'), tx('Ödeme')]
+const UNIT_LABELS = { daily: tx('günlük'), weekly: tx('haftalık'), monthly: tx('aylık') }
 
 function Panel({ title, children, footer }) {
   return (
@@ -40,13 +41,13 @@ function Note({ tone = 'info', icon: Icon = Info, children }) {
 function Summary({ vehicle, start, end, returnBranch, quote }) {
   const q = quote.data
   return (
-    <aside aria-label="Rezervasyon özeti" className="rounded-md border border-border bg-white shadow-card lg:sticky lg:top-24">
+    <aside aria-label={tx('Rezervasyon özeti')} className="rounded-md border border-border bg-white shadow-card lg:sticky lg:top-24">
       <div className="flex gap-3 border-b border-border p-4">
         <div className="w-24 shrink-0 overflow-hidden rounded-sm border border-border"><VehicleImage src={vehiclePhoto(vehicle)} alt="" ratio="aspect-[4/3]" /></div>
         <div className="min-w-0">
           <p className="font-semibold text-text">{vehicle.brand} {vehicle.model}</p>
           <p className="text-xs text-muted">{vehicle.year} · {vehicle.plate}</p>
-          <p className="mt-1 text-xs text-muted">{vehicle.category.name}</p>
+          <p className="mt-1 text-xs text-muted">{tx(vehicle.category.name)}</p>
         </div>
       </div>
       <div className="space-y-2 border-b border-border p-4 text-sm">
@@ -55,20 +56,20 @@ function Summary({ vehicle, start, end, returnBranch, quote }) {
       </div>
       <div className="p-4">
         {!q ? (
-          <p className="text-sm text-muted">{quote.isFetching ? 'Fiyat hesaplanıyor…' : 'Tarihleri seçince fiyat burada görünür.'}</p>
+          <p className="text-sm text-muted">{quote.isFetching ? tx('Fiyat hesaplanıyor…') : tx('Tarihleri seçince fiyat burada görünür.')}</p>
         ) : (
           <dl className={cn('space-y-1.5 text-sm transition-opacity', quote.isFetching && 'opacity-60')}>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{q.days} günlük kiralama</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{q.days} {tx('günlük kiralama')}</p>
             {q.pricing_breakdown.map((p) => (
-              <div key={p.unit} className="flex justify-between gap-3"><dt className="text-muted">{p.count} × {UNIT_LABELS[p.unit]} paket</dt><dd className="font-medium text-text">{formatPrice(p.subtotal)}</dd></div>
+              <div key={p.unit} className="flex justify-between gap-3"><dt className="text-muted">{p.count} × {UNIT_LABELS[p.unit]} {tx('paket')}</dt><dd className="font-medium text-text">{formatPrice(p.subtotal)}</dd></div>
             ))}
             {q.extras.map((x) => (
-              <div key={x.extra_service} className="flex justify-between gap-3"><dt className="text-muted">{x.name}</dt><dd className="font-medium text-text">{formatPrice(x.line_total)}</dd></div>
+              <div key={x.extra_service} className="flex justify-between gap-3"><dt className="text-muted">{tx(x.name)}</dt><dd className="font-medium text-text">{formatPrice(x.line_total)}</dd></div>
             ))}
             {Number(q.discount_amount) > 0 && (
-              <div className="flex justify-between gap-3 text-success"><dt>İndirim ({q.coupon_code})</dt><dd className="font-medium">−{formatPrice(q.discount_amount)}</dd></div>
+              <div className="flex justify-between gap-3 text-success"><dt>{tx('İndirim (')}{q.coupon_code})</dt><dd className="font-medium">−{formatPrice(q.discount_amount)}</dd></div>
             )}
-            <div className="flex justify-between gap-3 border-t border-border pt-2.5 text-base"><dt className="font-semibold text-text">Toplam</dt><dd className="font-bold text-primary">{formatPrice(q.total_price)}</dd></div>
+            <div className="flex justify-between gap-3 border-t border-border pt-2.5 text-base"><dt className="font-semibold text-text">{tx('Toplam')}</dt><dd className="font-bold text-primary">{formatPrice(q.total_price)}</dd></div>
           </dl>
         )}
       </div>
@@ -133,10 +134,10 @@ export default function Booking() {
   if (isError) {
     return (
       <Container className="py-16">
-        <Seo title="Rezervasyon" noIndex />
+        <Seo title={tx('Rezervasyon')} noIndex />
         {error?.response?.status === 404
-          ? <EmptyState title="Araç bulunamadı" action={<Button as={Link} to={ROUTES.VEHICLES}>Araçlara dön</Button>} />
-          : <ErrorState error={error} onRetry={refetch} title="Araç yüklenemedi" />}
+          ? <EmptyState title={tx('Araç bulunamadı')} action={<Button as={Link} to={ROUTES.VEHICLES}>{tx('Araçlara dön')}</Button>} />
+          : <ErrorState error={error} onRetry={refetch} title={tx('Araç yüklenemedi')} />}
       </Container>
     )
   }
@@ -154,7 +155,7 @@ export default function Booking() {
     try {
       setCoupon(await validateCoupon(code))
       setCouponInput('')
-      toast.success('Kupon uygulandı.')
+      toast.success(tx('Kupon uygulandı.'))
     } catch (e) {
       setCouponError(parseApiError(e).fieldErrors.code?.[0] ?? firstErrorMessage(e))
     } finally {
@@ -165,8 +166,8 @@ export default function Booking() {
   const validateCard = () => {
     if (method !== PAYMENT_METHOD.CARD) return true
     const errs = {}
-    if (cardDigits(card.number).length < 13) errs.card_number = 'Kart numarasını girin'
-    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(card.expiry)) errs.card_expiry = 'AA/YY biçiminde girin'
+    if (cardDigits(card.number).length < 13) errs.card_number = tx('Kart numarasını girin')
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(card.expiry)) errs.card_expiry = tx('AA/YY biçiminde girin')
     if (!/^\d{3,4}$/.test(card.cvv)) errs.card_cvv = '3 veya 4 hane'
     setCardErrors(errs)
     return !Object.keys(errs).length
@@ -208,27 +209,27 @@ export default function Booking() {
     const { reservation: r, payment: p } = done
     return (
       <>
-        <Seo title="Rezervasyon alındı" noIndex />
+        <Seo title={tx('Rezervasyon alındı')} noIndex />
         <Container className="max-w-3xl py-12">
           <div className="rounded-md border border-border bg-white p-8 text-center shadow-card print:border-0 print:shadow-none">
             <CheckCircle2 size={56} className="mx-auto text-success" aria-hidden="true" />
-            <h1 className="mt-4 text-[28px] font-bold text-text">Rezervasyon talebiniz alındı</h1>
-            <p className="mt-2 text-muted">Rezervasyon numaranız <strong className="text-text">#{r.id}</strong>. Şube onayladığında durumu Rezervasyonlarım sayfasında “Onaylandı” olarak görürsünüz.</p>
+            <h1 className="mt-4 text-[28px] font-bold text-text">{tx('Rezervasyon talebiniz alındı')}</h1>
+            <p className="mt-2 text-muted">{tx('Rezervasyon numaranız')} <strong className="text-text">#{r.id}</strong>{tx('. Şube onayladığında durumu Rezervasyonlarım sayfasında “Onaylandı” olarak görürsünüz.')}</p>
             <dl className="mx-auto mt-6 max-w-md divide-y divide-border rounded-sm border border-border text-left text-sm">
               {[
-                ['Araç', `${r.vehicle.brand} ${r.vehicle.model} (${r.vehicle.plate})`],
-                ['Tarih', `${formatDate(r.start_date)} – ${formatDate(r.end_date)} (${r.days} gün)`],
-                ['Alış / İade', `${r.pickup_branch.name} → ${r.return_branch.name}`],
-                ['Durum', 'Beklemede (şube onayı bekleniyor)'],
-                ['Ödeme', p.method === PAYMENT_METHOD.CARD ? `Kart •••• ${p.card_last4}` : 'Şubede nakit'],
-                ['İşlem no', p.transaction_ref],
-                ['Toplam', formatPrice(p.amount)],
+                [tx('Araç'), `${r.vehicle.brand} ${r.vehicle.model} (${r.vehicle.plate})`],
+                [tx('Tarih'), tx('{start_date} – {end_date} ({days} gün)', { start_date: formatDate(r.start_date), end_date: formatDate(r.end_date), days: r.days })],
+                [tx('Alış / İade'), `${r.pickup_branch.name} → ${r.return_branch.name}`],
+                [tx('Durum'), tx('Beklemede (şube onayı bekleniyor)')],
+                [tx('Ödeme'), p.method === PAYMENT_METHOD.CARD ? tx('Kart •••• {card_last4}', { card_last4: p.card_last4 }) : tx('Şubede nakit')],
+                [tx('İşlem no'), p.transaction_ref],
+                [tx('Toplam'), formatPrice(p.amount)],
               ].map(([k, v]) => <div key={k} className="flex justify-between gap-4 px-4 py-2.5"><dt className="text-muted">{k}</dt><dd className="text-right font-medium text-text">{v}</dd></div>)}
             </dl>
             <div className="mt-8 flex flex-wrap justify-center gap-3 print:hidden">
-              <Button as={Link} to={ROUTES.myReservation(r.id)}>Rezervasyonu görüntüle</Button>
-              <Button variant="outline" leftIcon={<Printer size={16} />} onClick={() => window.print()}>Yazdır</Button>
-              <Button as={Link} to={ROUTES.HOME} variant="ghost">Ana sayfa</Button>
+              <Button as={Link} to={ROUTES.myReservation(r.id)}>{tx('Rezervasyonu görüntüle')}</Button>
+              <Button variant="outline" leftIcon={<Printer size={16} />} onClick={() => window.print()}>{tx('Yazdır')}</Button>
+              <Button as={Link} to={ROUTES.HOME} variant="ghost">{tx('Ana sayfa')}</Button>
             </div>
           </div>
         </Container>
@@ -244,11 +245,11 @@ export default function Booking() {
 
   return (
     <>
-      <Seo title={`${title} rezervasyonu`} noIndex />
+      <Seo title={tx('{title} rezervasyonu', { title })} noIndex />
       <PageBanner
-        title="Rezervasyon"
+        title={tx('Rezervasyon')}
         description={`${title} · ${vehicle.branch.name}`}
-        breadcrumbs={[{ label: 'Ana sayfa', to: ROUTES.HOME }, { label: 'Araçlarımız', to: ROUTES.VEHICLES }, { label: title, to: ROUTES.vehicle(vehicle.id) }, { label: 'Rezervasyon' }]}
+        breadcrumbs={[{ label: tx('Ana sayfa'), to: ROUTES.HOME }, { label: tx('Araçlarımız'), to: ROUTES.VEHICLES }, { label: title, to: ROUTES.vehicle(vehicle.id) }, { label: tx('Rezervasyon') }]}
       >
         <div className="mt-6"><StepIndicator steps={STEPS} current={step} /></div>
       </PageBanner>
@@ -257,30 +258,30 @@ export default function Booking() {
         <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
           <div className="min-w-0">
             {step === 0 && (
-              <Panel title="Tarih ve şube" footer={<><span className="text-sm text-muted">Alış şubesi: <strong className="text-text">{vehicle.branch.name}</strong></span><Button onClick={() => go(1)} disabled={nextDisabled}>Devam et</Button></>}>
+              <Panel title={tx('Tarih ve şube')} footer={<><span className="text-sm text-muted">{tx('Alış şubesi:')} <strong className="text-text">{vehicle.branch.name}</strong></span><Button onClick={() => go(1)} disabled={nextDisabled}>{tx('Devam et')}</Button></>}>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <DatePicker label="Teslim alma tarihi" required value={start} minDate={today()} selectsStart startDate={start} endDate={end}
+                  <DatePicker label={tx('Teslim alma tarihi')} required value={start} minDate={today()} selectsStart startDate={start} endDate={end}
                     onChange={(d) => { setStart(d); if (d && (!end || end <= d)) setEnd(addDays(d, 3)) }} />
-                  <DatePicker label="İade tarihi" required value={end} minDate={start ? addDays(start, 1) : addDays(today(), 1)} selectsEnd startDate={start} endDate={end} onChange={setEnd}
-                    error={start && end && end <= start ? 'İade tarihi teslim tarihinden sonra olmalı' : undefined} />
-                  <Select label="İade şubesi" className="sm:col-span-2" value={String(returnBranchId || vehicle.branch.id)} onChange={(e) => setReturnBranchId(e.target.value)}
+                  <DatePicker label={tx('İade tarihi')} required value={end} minDate={start ? addDays(start, 1) : addDays(today(), 1)} selectsEnd startDate={start} endDate={end} onChange={setEnd}
+                    error={start && end && end <= start ? tx('İade tarihi teslim tarihinden sonra olmalı') : undefined} />
+                  <Select label={tx('İade şubesi')} className="sm:col-span-2" value={String(returnBranchId || vehicle.branch.id)} onChange={(e) => setReturnBranchId(e.target.value)}
                     options={branches.map((b) => ({ value: String(b.id), label: `${b.name} (${b.city})` }))} />
                 </div>
                 <div className="mt-5" aria-live="polite">
-                  {maintenance && <Note tone="danger" icon={XCircle}>Bu araç şu anda bakımda; kiralanamaz.</Note>}
-                  {!maintenance && !datesValid && <Note>Müsaitlik ve fiyat için tarihleri seçin.</Note>}
-                  {datesValid && availability.isFetching && <p className="flex items-center gap-2 text-sm text-muted"><Spinner size={16} /> Müsaitlik kontrol ediliyor…</p>}
-                  {datesValid && availability.data === true && <Note tone="success" icon={CheckCircle2}>Araç seçtiğiniz tarihlerde müsait.</Note>}
+                  {maintenance && <Note tone="danger" icon={XCircle}>{tx('Bu araç şu anda bakımda; kiralanamaz.')}</Note>}
+                  {!maintenance && !datesValid && <Note>{tx('Müsaitlik ve fiyat için tarihleri seçin.')}</Note>}
+                  {datesValid && availability.isFetching && <p className="flex items-center gap-2 text-sm text-muted"><Spinner size={16} /> {tx('Müsaitlik kontrol ediliyor…')}</p>}
+                  {datesValid && availability.data === true && <Note tone="success" icon={CheckCircle2}>{tx('Araç seçtiğiniz tarihlerde müsait.')}</Note>}
                   {datesValid && availability.data === false && (
-                    <Note tone="danger" icon={XCircle}>Bu araç seçtiğiniz tarihlerde dolu. <Link className="underline" to={`${ROUTES.VEHICLES}?start=${startStr}&end=${endStr}&category=${vehicle.category.id}`}>Benzer müsait araçlar</Link></Note>
+                    <Note tone="danger" icon={XCircle}>{tx('Bu araç seçtiğiniz tarihlerde dolu.')} <Link className="underline" to={`${ROUTES.VEHICLES}?start=${startStr}&end=${endStr}&category=${vehicle.category.id}`}>{tx('Benzer müsait araçlar')}</Link></Note>
                   )}
                 </div>
               </Panel>
             )}
 
             {step === 1 && (
-              <Panel title="Ek hizmetler" footer={<><Button variant="ghost" onClick={() => go(0)}>Geri</Button><Button onClick={() => go(2)}>Devam et</Button></>}>
-                {extras.length === 0 ? <p className="text-sm text-muted">Şu anda ek hizmet sunulmuyor.</p> : (
+              <Panel title={tx('Ek hizmetler')} footer={<><Button variant="ghost" onClick={() => go(0)}>{tx('Geri')}</Button><Button onClick={() => go(2)}>{tx('Devam et')}</Button></>}>
+                {extras.length === 0 ? <p className="text-sm text-muted">{tx('Şu anda ek hizmet sunulmuyor.')}</p> : (
                   <div className="grid gap-3 sm:grid-cols-2">
                     {extras.map((x) => {
                       const on = picked.includes(x.id)
@@ -288,8 +289,8 @@ export default function Booking() {
                         <label key={x.id} className={cn('flex cursor-pointer items-start gap-3 rounded-sm border p-4 transition-colors', on ? 'border-primary bg-primary-soft' : 'border-border hover:bg-surface')}>
                           <input type="checkbox" checked={on} onChange={() => toggleExtra(x.id)} className="mt-0.5 h-4 w-4 accent-primary" />
                           <span className="min-w-0 flex-1">
-                            <span className="flex justify-between gap-2"><span className="font-semibold text-text">{x.name}</span><span className="text-sm font-medium text-text">{formatPrice(x.price_per_day, { round: true })}/gün</span></span>
-                            {x.description && <span className="mt-0.5 block text-sm text-muted">{x.description}</span>}
+                            <span className="flex justify-between gap-2"><span className="font-semibold text-text">{tx(x.name)}</span><span className="text-sm font-medium text-text">{formatPrice(x.price_per_day, { round: true })}{tx('/gün')}</span></span>
+                            {x.description && <span className="mt-0.5 block text-sm text-muted">{tx(x.description)}</span>}
                           </span>
                         </label>
                       )
@@ -301,48 +302,48 @@ export default function Booking() {
 
             {step === 2 && (
               <div className="space-y-6">
-                <Panel title="Sürücü bilgileri">
+                <Panel title={tx('Sürücü bilgileri')}>
                   <dl className="grid gap-3 text-sm sm:grid-cols-2">
-                    <div><dt className="text-muted">Ad soyad</dt><dd className="font-medium text-text">{user.first_name} {user.last_name}</dd></div>
-                    <div><dt className="text-muted">E-posta</dt><dd className="font-medium text-text">{user.email}</dd></div>
-                    <div><dt className="text-muted">Doğum tarihi</dt><dd className="font-medium text-text">{formatDate(user.birth_date)}</dd></div>
-                    <div><dt className="text-muted">Ehliyet alım tarihi</dt><dd className="font-medium text-text">{formatDate(user.license_date)}</dd></div>
+                    <div><dt className="text-muted">{tx('Ad soyad')}</dt><dd className="font-medium text-text">{user.first_name} {user.last_name}</dd></div>
+                    <div><dt className="text-muted">{tx('E-posta')}</dt><dd className="font-medium text-text">{user.email}</dd></div>
+                    <div><dt className="text-muted">{tx('Doğum tarihi')}</dt><dd className="font-medium text-text">{formatDate(user.birth_date)}</dd></div>
+                    <div><dt className="text-muted">{tx('Ehliyet alım tarihi')}</dt><dd className="font-medium text-text">{formatDate(user.license_date)}</dd></div>
                   </dl>
-                  <p className="mt-4 text-sm text-muted">{vehicle.category.name} için en az {vehicle.category.min_age} yaş{vehicle.category.min_license_years > 0 ? ` ve ${vehicle.category.min_license_years} yıllık ehliyet` : ''} gerekir; kiralama başlangıç tarihine göre denetlenir.</p>
-                  {profileMissing && <div className="mt-4"><Note tone="danger" icon={XCircle}>Doğum ve ehliyet tarihiniz eksik. <Link to={ROUTES.PROFILE} className="underline">Profilinizi tamamlayın</Link>.</Note></div>}
+                  <p className="mt-4 text-sm text-muted">{tx(vehicle.category.name)} {tx('için en az')} {vehicle.category.min_age} {tx('yaş')}{vehicle.category.min_license_years > 0 ? tx(' ve {min_license_years} yıllık ehliyet', { min_license_years: vehicle.category.min_license_years }) : ''} {tx('gerekir; kiralama başlangıç tarihine göre denetlenir.')}</p>
+                  {profileMissing && <div className="mt-4"><Note tone="danger" icon={XCircle}>{tx('Doğum ve ehliyet tarihiniz eksik.')} <Link to={ROUTES.PROFILE} className="underline">{tx('Profilinizi tamamlayın')}</Link>.</Note></div>}
                 </Panel>
-                <Panel title="Kupon kodu">
+                <Panel title={tx('Kupon kodu')}>
                   {coupon ? (
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="flex items-center gap-2 text-sm text-text"><Tag size={16} className="text-success" aria-hidden="true" /><span className="font-mono font-semibold">{coupon.code}</span> uygulandı ({coupon.discount_type === 'percent' ? `%${Number(coupon.value)}` : formatPrice(coupon.value)} indirim)</p>
-                      <Button size="sm" variant="ghost" onClick={() => setCoupon(null)}>Kaldır</Button>
+                      <p className="flex items-center gap-2 text-sm text-text"><Tag size={16} className="text-success" aria-hidden="true" /><span className="font-mono font-semibold">{coupon.code}</span> {tx('uygulandı (')}{coupon.discount_type === 'percent' ? formatPercent(coupon.value) : formatPrice(coupon.value)} {tx('indirim)')}</p>
+                      <Button size="sm" variant="ghost" onClick={() => setCoupon(null)}>{tx('Kaldır')}</Button>
                     </div>
                   ) : (
                     <form className="flex flex-wrap items-start gap-2" onSubmit={(e) => { e.preventDefault(); applyCoupon() }}>
-                      <Input aria-label="Kupon kodu" placeholder="Örn. HOSGELDIN10" value={couponInput} onChange={(e) => setCouponInput(e.target.value)} error={couponError} className="max-w-xs" />
-                      <Button type="submit" variant="outline" loading={couponBusy}>Uygula</Button>
+                      <Input aria-label={tx('Kupon kodu')} placeholder={tx('Örn. HOSGELDIN10')} value={couponInput} onChange={(e) => setCouponInput(e.target.value)} error={couponError} className="max-w-xs" />
+                      <Button type="submit" variant="outline" loading={couponBusy}>{tx('Uygula')}</Button>
                     </form>
                   )}
                 </Panel>
                 {quoteMessage && <Note tone="danger" icon={XCircle}>{quoteMessage}</Note>}
                 <div className="flex justify-between gap-3">
-                  <Button variant="ghost" onClick={() => go(1)}>Geri</Button>
-                  <Button onClick={() => go(3)} disabled={nextDisabled}>Ödemeye geç</Button>
+                  <Button variant="ghost" onClick={() => go(1)}>{tx('Geri')}</Button>
+                  <Button onClick={() => go(3)} disabled={nextDisabled}>{tx('Ödemeye geç')}</Button>
                 </div>
               </div>
             )}
 
             {step === 3 && (
-              <Panel title="Ödeme" footer={<>
-                <Button variant="ghost" onClick={() => go(2)} disabled={submitting || Boolean(created)}>Geri</Button>
+              <Panel title={tx('Ödeme')} footer={<>
+                <Button variant="ghost" onClick={() => go(2)} disabled={submitting || Boolean(created)}>{tx('Geri')}</Button>
                 <Button size="lg" onClick={complete} loading={submitting} disabled={!accepted || !quote.data}>
-                  {created ? 'Ödemeyi tekrar dene' : `Rezervasyonu tamamla · ${quote.data ? formatPrice(quote.data.total_price) : ''}`}
+                  {created ? tx('Ödemeyi tekrar dene') : tx('Rezervasyonu tamamla · {v1}', { v1: quote.data ? formatPrice(quote.data.total_price) : '' })}
                 </Button>
               </>}>
                 <fieldset>
-                  <legend className="sr-only">Ödeme yöntemi</legend>
+                  <legend className="sr-only">{tx('Ödeme yöntemi')}</legend>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    {[{ v: PAYMENT_METHOD.CARD, label: 'Kredi / Banka Kartı', icon: CreditCard, hint: 'Visa, Mastercard, Troy' }, { v: PAYMENT_METHOD.CASH, label: 'Şubede nakit', icon: Store, hint: 'Teslimde şubede ödenir' }].map(({ v, label, icon: Icon, hint }) => (
+                    {[{ v: PAYMENT_METHOD.CARD, label: tx('Kredi / Banka Kartı'), icon: CreditCard, hint: 'Visa, Mastercard, Troy' }, { v: PAYMENT_METHOD.CASH, label: tx('Şubede nakit'), icon: Store, hint: tx('Teslimde şubede ödenir') }].map(({ v, label, icon: Icon, hint }) => (
                       <label key={v} className={cn('flex cursor-pointer items-center gap-3 rounded-sm border p-4', method === v ? 'border-primary bg-primary-soft' : 'border-border hover:bg-surface')}>
                         <input type="radio" name="method" value={v} checked={method === v} onChange={() => setMethod(v)} className="h-4 w-4 accent-primary" />
                         <Icon size={20} className="text-muted" aria-hidden="true" />
@@ -353,19 +354,19 @@ export default function Booking() {
                 </fieldset>
                 {method === PAYMENT_METHOD.CARD && (
                   <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_8rem_6rem]">
-                    <Input label="Kart numarası" inputMode="numeric" autoComplete="cc-number" placeholder="4242 4242 4242 4242" value={card.number}
+                    <Input label={tx('Kart numarası')} inputMode="numeric" autoComplete="cc-number" placeholder="4242 4242 4242 4242" value={card.number}
                       onChange={(e) => setCard((c) => ({ ...c, number: groupCard(e.target.value) }))} error={cardErrors.card_number} required />
-                    <Input label="Son kullanma" inputMode="numeric" autoComplete="cc-exp" placeholder="AA/YY" value={card.expiry}
+                    <Input label={tx('Son kullanma')} inputMode="numeric" autoComplete="cc-exp" placeholder={tx('AA/YY')} value={card.expiry}
                       onChange={(e) => setCard((c) => ({ ...c, expiry: formatExpiry(e.target.value) }))} error={cardErrors.card_expiry} required />
                     <Input label="CVV" inputMode="numeric" autoComplete="cc-csc" placeholder="123" value={card.cvv} maxLength={4}
                       onChange={(e) => setCard((c) => ({ ...c, cvv: e.target.value.replace(/\D/g, '').slice(0, 4) }))} error={cardErrors.card_cvv} required />
-                    <p className="text-xs text-muted sm:col-span-3">Kart numaranız ve güvenlik kodunuz saklanmaz.</p>
+                    <p className="text-xs text-muted sm:col-span-3">{tx('Kart numaranız ve güvenlik kodunuz saklanmaz.')}</p>
                   </div>
                 )}
-                {created && <div className="mt-5"><Note tone="danger" icon={XCircle}>Rezervasyon #{created.id} oluşturuldu ancak ödeme alınamadı. Kart bilgilerini kontrol edip tekrar deneyin veya şubede nakit ödemeyi seçin.</Note></div>}
+                {created && <div className="mt-5"><Note tone="danger" icon={XCircle}>{tx('Rezervasyon #')}{created.id} {tx('oluşturuldu ancak ödeme alınamadı. Kart bilgilerini kontrol edip tekrar deneyin veya şubede nakit ödemeyi seçin.')}</Note></div>}
                 <label className="mt-6 flex cursor-pointer items-start gap-3 text-sm text-text">
                   <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-primary" />
-                  <span><Link to={ROUTES.TERMS} target="_blank" className="font-semibold text-primary underline">Kiralama Koşulları</Link>'nı okudum ve kabul ediyorum.</span>
+                  <span>{enOnly('I have read and accept the ')}<Link to={ROUTES.TERMS} target="_blank" className="font-semibold text-primary underline">{tx('Kiralama Koşulları')}</Link>{tx('\'nı okudum ve kabul ediyorum.')}</span>
                 </label>
               </Panel>
             )}

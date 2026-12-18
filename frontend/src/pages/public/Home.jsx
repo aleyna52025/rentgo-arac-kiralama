@@ -6,6 +6,7 @@ import HomeHero from '../../components/home/HomeHero'
 import { Seo } from '../../components/ui'
 import { ROUTES } from '../../utils/constants'
 import { toSearchParams } from '../../utils/vehicleFilters'
+import { tx } from '../../i18n'
 
 export default function Home() {
   const navigate = useNavigate()
@@ -15,8 +16,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Online Araç Kiralama"
-        description="Uygun fiyatlı, şeffaf ve güvenli online araç kiralama. Şubeni ve tarihini seç, müsait araçları gör, dakikalar içinde rezerve et."
+        title={tx('Online Araç Kiralama')}
+        description={tx('Uygun fiyatlı, şeffaf ve güvenli online araç kiralama. Şubeni ve tarihini seç, müsait araçları gör, dakikalar içinde rezerve et.')}
       />
       <HomeHero initial={initial} onSubmit={handleSearch} />
       <FleetShowcase />

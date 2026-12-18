@@ -9,6 +9,7 @@ import { EmptyState, PageHeader, ReservationStatusBadge, Seo, Skeleton } from '.
 import { useAuth } from '../../hooks/useAuth'
 import { RESERVATION_STATUS as S, ROUTES } from '../../utils/constants'
 import { formatDate, fullName, toApiDate, today } from '../../utils/format'
+import { tx } from '../../i18n'
 
 const ACTIONS = { approve: approveReservation, reject: rejectReservation, deliver: deliverReservation, ret: returnReservation }
 
@@ -22,7 +23,7 @@ const todayParams = () => {
 
 function MiniList({ title, query, empty, to }) {
   return (
-    <PanelCard title={title} action={<Link to={to} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">İşlemler <ArrowRight size={14} aria-hidden="true" /></Link>}>
+    <PanelCard title={title} action={<Link to={to} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">{tx('İşlemler')} <ArrowRight size={14} aria-hidden="true" /></Link>}>
       {query.isLoading ? <div className="p-5"><Skeleton className="h-32" /></div> : query.data?.results.length ? (
         <ul className="divide-y divide-border">
           {query.data.results.map((r) => (
@@ -56,18 +57,18 @@ export function Dashboard() {
 
   return (
     <>
-      <Seo title="Günlük Özet" noIndex />
-      <PageHeader title="Günlük Özet" description={`${formatDate(today(), 'd MMMM yyyy, EEEE')} · Hoş geldiniz, ${fullName(user)}`} />
+      <Seo title={tx('Günlük Özet')} noIndex />
+      <PageHeader title={tx('Günlük Özet')} description={tx('{v1} · Hoş geldiniz, {user}', { v1: formatDate(today(), 'd MMMM yyyy, EEEE'), user: fullName(user) })} />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <StatTile label="Onay bekleyen" value={n(pending)} accent hint="Yeni talepler" to={ROUTES.STAFF_PENDING} />
-        <StatTile label="Bugün teslim edilecek" value={n(pickups)} accent to={`${ROUTES.STAFF_OPERATIONS}?durum=bugun-teslim`} />
-        <StatTile label="Bugün iade alınacak" value={n(returns)} accent to={`${ROUTES.STAFF_OPERATIONS}?durum=bugun-iade`} />
-        <StatTile label="Teslim bekleyen" value={n(approved)} hint="Onaylı rezervasyonlar" to={`${ROUTES.STAFF_OPERATIONS}?durum=${S.APPROVED}`} />
-        <StatTile label="Kirada" value={n(delivered)} hint="Müşterideki araçlar" to={`${ROUTES.STAFF_OPERATIONS}?durum=${S.DELIVERED}`} />
+        <StatTile label={tx('Onay bekleyen')} value={n(pending)} accent hint={tx('Yeni talepler')} to={ROUTES.STAFF_PENDING} />
+        <StatTile label={tx('Bugün teslim edilecek')} value={n(pickups)} accent to={`${ROUTES.STAFF_OPERATIONS}?durum=bugun-teslim`} />
+        <StatTile label={tx('Bugün iade alınacak')} value={n(returns)} accent to={`${ROUTES.STAFF_OPERATIONS}?durum=bugun-iade`} />
+        <StatTile label={tx('Teslim bekleyen')} value={n(approved)} hint={tx('Onaylı rezervasyonlar')} to={`${ROUTES.STAFF_OPERATIONS}?durum=${S.APPROVED}`} />
+        <StatTile label={tx('Kirada')} value={n(delivered)} hint={tx('Müşterideki araçlar')} to={`${ROUTES.STAFF_OPERATIONS}?durum=${S.DELIVERED}`} />
       </div>
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
-        <MiniList title="Bugün teslim edilecekler" query={pickups} empty="Bugün teslim edilecek araç yok" to={`${ROUTES.STAFF_OPERATIONS}?durum=bugun-teslim`} />
-        <MiniList title="Bugün iade alınacaklar" query={returns} empty="Bugün iade alınacak araç yok" to={`${ROUTES.STAFF_OPERATIONS}?durum=bugun-iade`} />
+        <MiniList title={tx('Bugün teslim edilecekler')} query={pickups} empty={tx('Bugün teslim edilecek araç yok')} to={`${ROUTES.STAFF_OPERATIONS}?durum=bugun-teslim`} />
+        <MiniList title={tx('Bugün iade alınacaklar')} query={returns} empty={tx('Bugün iade alınacak araç yok')} to={`${ROUTES.STAFF_OPERATIONS}?durum=bugun-iade`} />
       </div>
     </>
   )
@@ -75,22 +76,22 @@ export function Dashboard() {
 
 export function Pending() {
   return (
-    <ReservationBoard title="Bekleyen Talepler" description="Onay bekleyen rezervasyonlar; başlangıç tarihi en yakın olan üstte. Onay anında tarih çakışması yeniden denetlenir."
+    <ReservationBoard title={tx('Bekleyen Talepler')} description={tx('Onay bekleyen rezervasyonlar; başlangıç tarihi en yakın olan üstte. Onay anında tarih çakışması yeniden denetlenir.')}
       queryKey={['staff']} fetchList={listAllReservations} actions={ACTIONS}
-      tabs={[{ key: S.PENDING, label: 'Onay bekleyen', params: { status: S.PENDING } }]} />
+      tabs={[{ key: S.PENDING, label: tx('Onay bekleyen'), params: { status: S.PENDING } }]} />
   )
 }
 
 export function Operations() {
   const p = todayParams()
   return (
-    <ReservationBoard title="Teslim ve İade" description="Onaylı araçları teslim edin, kiradaki araçları kilometre ve hasar notuyla iade alın."
+    <ReservationBoard title={tx('Teslim ve İade')} description={tx('Onaylı araçları teslim edin, kiradaki araçları kilometre ve hasar notuyla iade alın.')}
       queryKey={['staff']} fetchList={listAllReservations} actions={ACTIONS} defaultTab="bugun-teslim"
       tabs={[
-        { key: 'bugun-teslim', label: 'Bugün teslim', params: p.pickups },
-        { key: 'bugun-iade', label: 'Bugün iade', params: p.returns },
-        { key: S.APPROVED, label: 'Tüm teslim bekleyenler', params: { status: S.APPROVED } },
-        { key: S.DELIVERED, label: 'Kiradakiler', params: { status: S.DELIVERED } },
+        { key: 'bugun-teslim', label: tx('Bugün teslim'), params: p.pickups },
+        { key: 'bugun-iade', label: tx('Bugün iade'), params: p.returns },
+        { key: S.APPROVED, label: tx('Tüm teslim bekleyenler'), params: { status: S.APPROVED } },
+        { key: S.DELIVERED, label: tx('Kiradakiler'), params: { status: S.DELIVERED } },
       ]} />
   )
 }

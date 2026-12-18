@@ -1,9 +1,10 @@
 import { Check } from 'lucide-react'
 import { cn } from '../../utils/cn'
+import { tx } from '../../i18n'
 
 export default function StepIndicator({ steps, current }) {
   return (
-    <ol className="flex flex-wrap items-center gap-x-2 gap-y-3" aria-label="Rezervasyon adımları">
+    <ol className="flex flex-wrap items-center gap-x-2 gap-y-3" aria-label={tx('Rezervasyon adımları')}>
       {steps.map((label, i) => {
         const done = i < current
         const active = i === current

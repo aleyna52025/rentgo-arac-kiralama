@@ -1,6 +1,7 @@
 import { cn } from '../../utils/cn'
 import { EmptyState, ErrorState } from './States'
 import { TableSkeleton } from './Skeleton'
+import { tx } from '../../i18n'
 
 const ALIGN = { left: 'text-left', right: 'text-right', center: 'text-center' }
 
@@ -25,7 +26,7 @@ export default function DataTable({
 }) {
   if (loading) return <TableSkeleton rows={skeletonRows} cols={Math.min(columns.length, 5)} />
   if (error) return <ErrorState error={error} onRetry={onRetry} />
-  if (!rows.length) return empty ?? <EmptyState title="Kayıt bulunamadı" description="Gösterilecek bir kayıt yok." />
+  if (!rows.length) return empty ?? <EmptyState title={tx('Kayıt bulunamadı')} description={tx('Gösterilecek bir kayıt yok.')} />
 
   const cell = (col, row) => (col.render ? col.render(row) : row[col.key])
 

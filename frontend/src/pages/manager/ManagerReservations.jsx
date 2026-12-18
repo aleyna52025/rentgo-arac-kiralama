@@ -4,6 +4,7 @@ import {
 } from '../../api/manager'
 import ReservationBoard from '../../components/panel/ReservationBoard'
 import { useAuth } from '../../hooks/useAuth'
+import { tx } from '../../i18n'
 
 const ACTIONS = {
   approve: approveBranchReservation,
@@ -16,9 +17,9 @@ export default function ManagerReservations() {
   const { user } = useAuth()
   return (
     <ReservationBoard
-      title="Rezervasyonlar"
-      seoTitle="Şube Rezervasyonları"
-      description="Şubenizden alınan veya şubenize iade edilecek rezervasyonlar. Durumu buradan ilerletebilirsiniz."
+      title={tx('Rezervasyonlar')}
+      seoTitle={tx('Şube Rezervasyonları')}
+      description={tx('Şubenizden alınan veya şubenize iade edilecek rezervasyonlar. Durumu buradan ilerletebilirsiniz.')}
       queryKey={['manager']}
       fetchList={listManagerReservations}
       actions={ACTIONS}

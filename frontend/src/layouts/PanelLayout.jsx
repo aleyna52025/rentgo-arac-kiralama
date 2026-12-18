@@ -2,18 +2,20 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { LogOut, Menu, Globe, X } from 'lucide-react'
 import toast from 'react-hot-toast'
+import LanguageSwitch from '../components/layout/LanguageSwitch'
 import Logo from '../components/layout/Logo'
 import { useAuth } from '../hooks/useAuth'
 import { cn } from '../utils/cn'
 import { ROLE_LABELS, ROUTES } from '../utils/constants'
 import { fullName } from '../utils/format'
 import { ADMIN_MENU, MANAGER_MENU, OWNER_MENU, STAFF_MENU } from './panelMenus'
+import { tx } from '../i18n'
 
 const SECTIONS = {
-  staff: { title: 'Personel Paneli', menu: STAFF_MENU },
-  manager: { title: 'Şube Paneli', menu: MANAGER_MENU },
-  owner: { title: 'Araç Sahibi Paneli', menu: OWNER_MENU },
-  admin: { title: 'Yönetim Paneli', menu: ADMIN_MENU },
+  staff: { title: tx('Personel Paneli'), menu: STAFF_MENU },
+  manager: { title: tx('Şube Paneli'), menu: MANAGER_MENU },
+  owner: { title: tx('Araç Sahibi Paneli'), menu: OWNER_MENU },
+  admin: { title: tx('Yönetim Paneli'), menu: ADMIN_MENU },
 }
 
 export default function PanelLayout({ section = 'admin' }) {
@@ -26,7 +28,7 @@ export default function PanelLayout({ section = 'admin' }) {
 
   const handleLogout = async () => {
     await logout()
-    toast.success('Çıkış yaptınız.')
+    toast.success(tx('Çıkış yaptınız.'))
   }
 
   const sidebar = (
@@ -56,10 +58,10 @@ export default function PanelLayout({ section = 'admin' }) {
       </ul>
       <div className="space-y-1 border-t border-border p-3">
         <Link to={ROUTES.HOME} className="flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-medium text-text hover:bg-surface">
-          <Globe size={18} aria-hidden="true" /> Siteye dön
+          <Globe size={18} aria-hidden="true" /> {tx('Siteye dön')}
         </Link>
         <button type="button" onClick={handleLogout} className="flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-medium text-text hover:bg-surface">
-          <LogOut size={18} aria-hidden="true" /> Çıkış yap
+          <LogOut size={18} aria-hidden="true" /> {tx('Çıkış yap')}
         </button>
       </div>
     </nav>
@@ -73,7 +75,7 @@ export default function PanelLayout({ section = 'admin' }) {
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-text/50" onClick={() => setOpen(false)} aria-hidden="true" />
           <aside className="relative h-full w-72 max-w-[85vw] animate-fade-up bg-white">
-            <button type="button" onClick={() => setOpen(false)} aria-label="Menüyü kapat" className="absolute right-3 top-4 flex h-9 w-9 items-center justify-center rounded-sm text-text hover:bg-surface">
+            <button type="button" onClick={() => setOpen(false)} aria-label={tx('Menüyü kapat')} className="absolute right-3 top-4 flex h-9 w-9 items-center justify-center rounded-sm text-text hover:bg-surface">
               <X size={20} />
             </button>
             {sidebar}
@@ -84,15 +86,18 @@ export default function PanelLayout({ section = 'admin' }) {
       <div className="flex min-h-screen flex-col">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-white px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => setOpen(true)} aria-label="Menüyü aç" aria-expanded={open} className="flex h-10 w-10 items-center justify-center rounded-sm text-text hover:bg-surface lg:hidden">
+            <button type="button" onClick={() => setOpen(true)} aria-label={tx('Menüyü aç')} aria-expanded={open} className="flex h-10 w-10 items-center justify-center rounded-sm text-text hover:bg-surface lg:hidden">
               <Menu size={22} />
             </button>
             <span className="font-semibold text-text">{title}</span>
             {user?.branch && <span className="hidden text-sm text-muted sm:inline">· {user.branch.name}</span>}
           </div>
-          <div className="text-right text-sm">
-            <p className="font-semibold text-text">{fullName(user)}</p>
-            <p className="text-xs text-muted">{ROLE_LABELS[role]}</p>
+          <div className="flex items-center gap-4">
+            <LanguageSwitch />
+            <div className="text-right text-sm">
+              <p className="font-semibold text-text">{fullName(user)}</p>
+              <p className="text-xs text-muted">{ROLE_LABELS[role]}</p>
+            </div>
           </div>
         </header>
         <main id="icerik" key={pathname} className="flex-1 animate-fade-up bg-surface p-4 sm:p-6 lg:p-8">

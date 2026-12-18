@@ -15,6 +15,8 @@ from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.token_blacklist.models import OutstandingToken
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from apps.core.i18n import is_english, translate
+
 
 class InvalidRefreshToken(Exception):
     pass
@@ -80,6 +82,8 @@ MAIL_KINDS = {
 
 def _send(user, code, kind="verify"):
     subject, template = MAIL_KINDS[kind]
+    if is_english():
+        subject, template = translate(subject), f"{template}_en"
     context = {"name": user.first_name or user.email, "code": code, "minutes": int(CODE_TTL.total_seconds() // 60)}
     mail = EmailMultiAlternatives(
         subject=subject.format(code=code),

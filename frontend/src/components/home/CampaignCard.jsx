@@ -1,4 +1,5 @@
 import { RevealItem } from '../motion/Reveal'
+import { tx } from '../../i18n'
 
 export default function CampaignCard({ campaign: c, headingLevel = 'h3', large = false }) {
   const Heading = headingLevel
@@ -14,7 +15,7 @@ export default function CampaignCard({ campaign: c, headingLevel = 'h3', large =
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{c.text}</p>
         {c.code && (
           <p className="mt-4 text-sm text-muted">
-            Kupon kodu: <span className="rounded-sm border border-dashed border-primary bg-white px-2 py-0.5 font-mono font-semibold text-primary">{c.code}</span>
+            {tx('Kupon kodu:')} <span className="rounded-sm border border-dashed border-primary bg-white px-2 py-0.5 font-mono font-semibold text-primary">{c.code}</span>
           </p>
         )}
       </div>

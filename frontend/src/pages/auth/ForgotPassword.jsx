@@ -9,6 +9,7 @@ import { Button, Input, Seo } from '../../components/ui'
 import { requestPasswordReset, resetPassword } from '../../api/auth'
 import { ROUTES } from '../../utils/constants'
 import { parseApiError } from '../../utils/errors'
+import { tx } from '../../i18n'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -28,8 +29,8 @@ export default function ForgotPassword() {
     e.preventDefault()
     setFormError('')
     const value = email.trim()
-    if (!value) return setEmailError('E-posta adresini girin')
-    if (!EMAIL_RE.test(value)) return setEmailError('Geçerli bir e-posta adresi girin')
+    if (!value) return setEmailError(tx('E-posta adresini girin'))
+    if (!EMAIL_RE.test(value)) return setEmailError(tx('Geçerli bir e-posta adresi girin'))
     setEmailError('')
     setSending(true)
     try {
@@ -48,45 +49,45 @@ export default function ForgotPassword() {
   const checkPasswords = (reason) => {
     if (reason === 'resend') return ''
     const next = {}
-    if (password.length < 8) next.password = 'Parola en az 8 karakter olmalı'
-    if (!password2) next.password2 = 'Parolayı tekrar girin'
-    else if (password !== password2) next.password2 = 'Parolalar eşleşmiyor'
+    if (password.length < 8) next.password = tx('Parola en az 8 karakter olmalı')
+    if (!password2) next.password2 = tx('Parolayı tekrar girin')
+    else if (password !== password2) next.password2 = tx('Parolalar eşleşmiyor')
     setPwErrors(next)
-    return Object.keys(next).length ? 'Yeni parolanızı kontrol edin.' : ''
+    return Object.keys(next).length ? tx('Yeni parolanızı kontrol edin.') : ''
   }
 
-  const footer = <>Parolanı hatırladın mı? <Link to={ROUTES.LOGIN} className="font-semibold text-primary hover:underline">Giriş yap</Link></>
+  const footer = <>{tx('Parolanı hatırladın mı?')} <Link to={ROUTES.LOGIN} className="font-semibold text-primary hover:underline">{tx('Giriş yap')}</Link></>
 
   if (step === 'email') {
     return (
-      <AuthShell title="Şifremi unuttum" subtitle="Hesabına kayıtlı e-posta adresini gir, parolanı sıfırlaman için sana bir kod gönderelim." footer={footer}>
-        <Seo title="Şifremi Unuttum" />
+      <AuthShell title={tx('Şifremi unuttum')} subtitle={tx('Hesabına kayıtlı e-posta adresini gir, parolanı sıfırlaman için sana bir kod gönderelim.')} footer={footer}>
+        <Seo title={tx('Şifremi Unuttum')} />
         <form onSubmit={sendCode} noValidate className="space-y-5">
           {formError && (
             <div role="alert" className="rounded-sm border border-danger/25 bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
               {formError}
             </div>
           )}
-          <Input label="E-posta" type="email" autoComplete="email" icon={Mail} placeholder="ornek@mail.com" required autoFocus
+          <Input label={tx('E-posta')} type="email" autoComplete="email" icon={Mail} placeholder="ornek@mail.com" required autoFocus
             value={email} onChange={(e) => setEmail(e.target.value)} error={emailError} />
-          <Button type="submit" size="lg" fullWidth loading={sending}>Sıfırlama Kodu Gönder</Button>
+          <Button type="submit" size="lg" fullWidth loading={sending}>{tx('Sıfırlama Kodu Gönder')}</Button>
         </form>
       </AuthShell>
     )
   }
 
   return (
-    <AuthShell title="Yeni parolanı belirle" subtitle="E-postana gelen 6 haneli kodu ve yeni parolanı gir." footer={footer}>
-      <Seo title="Parola Sıfırlama" />
+    <AuthShell title={tx('Yeni parolanı belirle')} subtitle={tx('E-postana gelen 6 haneli kodu ve yeni parolanı gir.')} footer={footer}>
+      <Seo title={tx('Parola Sıfırlama')} />
       <CodeForm
-        notice={<><strong className="break-all">{email}</strong> adresine kayıtlı bir hesap varsa parola sıfırlama kodu gönderildi. Kod 15 dakika geçerlidir; gelen kutunuzda yoksa spam klasörüne bakın.</>}
+        notice={<><strong className="break-all">{email}</strong> {tx('adresine kayıtlı bir hesap varsa parola sıfırlama kodu gönderildi. Kod 15 dakika geçerlidir; gelen kutunuzda yoksa spam klasörüne bakın.')}</>}
         initialCooldown={RESEND_SECONDS}
-        submitLabel="Parolayı Değiştir"
+        submitLabel={tx('Parolayı Değiştir')}
         validate={checkPasswords}
         onResend={() => requestPasswordReset(email)}
         onVerify={async (code) => {
           await resetPassword({ email, code, new_password: password })
-          toast.success('Parolanız değiştirildi. Yeni parolanızla giriş yapabilirsiniz.')
+          toast.success(tx('Parolanız değiştirildi. Yeni parolanızla giriş yapabilirsiniz.'))
           navigate(ROUTES.LOGIN, { replace: true, state: { email } })
         }}
         onError={(parsed) => {
@@ -97,17 +98,17 @@ export default function ForgotPassword() {
         }}
         beforeCode={(
           <button type="button" onClick={() => setStep('email')} className="text-sm font-semibold text-primary hover:underline">
-            E-posta adresini değiştir
+            {tx('E-posta adresini değiştir')}
           </button>
         )}
         afterCode={(
           <>
             <div>
-              <Input label="Yeni parola" type="password" autoComplete="new-password" icon={Lock} placeholder="En az 8 karakter" required
+              <Input label={tx('Yeni parola')} type="password" autoComplete="new-password" icon={Lock} placeholder={tx('En az 8 karakter')} required
                 value={password} onChange={(e) => setPassword(e.target.value)} error={pwErrors.password} />
               <PasswordStrength password={password} />
             </div>
-            <Input label="Yeni parola (tekrar)" type="password" autoComplete="new-password" icon={Lock} placeholder="Yeni parolanızı tekrar girin" required
+            <Input label={tx('Yeni parola (tekrar)')} type="password" autoComplete="new-password" icon={Lock} placeholder={tx('Yeni parolanızı tekrar girin')} required
               value={password2} onChange={(e) => setPassword2(e.target.value)} error={pwErrors.password2} />
           </>
         )}

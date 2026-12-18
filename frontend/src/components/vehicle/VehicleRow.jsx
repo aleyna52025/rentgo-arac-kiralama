@@ -7,6 +7,7 @@ import { BODY_TYPE_LABELS, FUEL_LABELS, ROUTES, TRANSMISSION_LABELS, VEHICLE_STA
 import { formatKm, formatPrice } from '../../utils/format'
 import { vehiclePhoto } from '../../utils/vehiclePhotos'
 import { DURATION, EASE } from '../../styles/motion'
+import { tx } from '../../i18n'
 
 function Feature({ icon: Icon, children }) {
   return (
@@ -30,7 +31,7 @@ function VehicleRow({ vehicle, query = '', driverAge }) {
       whileHover={{ y: -1 }}
       transition={{ duration: DURATION.fast, ease: EASE }}
     >
-      <Link to={to} className="relative block overflow-hidden border-b border-border md:border-b-0 md:border-r" aria-label={`${title} detayları`} tabIndex={-1}>
+      <Link to={to} className="relative block overflow-hidden border-b border-border md:border-b-0 md:border-r" aria-label={tx('{title} detayları', { title })} tabIndex={-1}>
         <VehicleImage
           src={vehiclePhoto(vehicle)}
           alt={`${title}, ${vehicle.year}`}
@@ -40,15 +41,15 @@ function VehicleRow({ vehicle, query = '', driverAge }) {
       </Link>
 
       <div className="flex min-w-0 flex-col justify-center p-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted">{vehicle.category.name}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted">{tx(vehicle.category.name)}</p>
         <h3 className="mt-1 text-xl font-semibold text-text">
           <Link to={to} className="hover:text-primary">{title}</Link>
           <span className="ml-2 text-base font-normal text-muted">{vehicle.year}</span>
         </h3>
-        <ul className="mt-3 flex flex-wrap gap-2" aria-label="Araç özellikleri">
+        <ul className="mt-3 flex flex-wrap gap-2" aria-label={tx('Araç özellikleri')}>
           <Feature icon={Settings2}>{TRANSMISSION_LABELS[vehicle.transmission]}</Feature>
           <Feature icon={Fuel}>{FUEL_LABELS[vehicle.fuel]}</Feature>
-          <Feature icon={Users}>{vehicle.seats} Koltuk</Feature>
+          <Feature icon={Users}>{vehicle.seats} {tx('Koltuk')}</Feature>
           <Feature icon={Car}>{BODY_TYPE_LABELS[vehicle.body_type]}</Feature>
           <Feature icon={Gauge}>{formatKm(vehicle.mileage)}</Feature>
         </ul>
@@ -60,18 +61,18 @@ function VehicleRow({ vehicle, query = '', driverAge }) {
 
       <div className="flex flex-col justify-center gap-3 border-t border-border bg-surface p-5 md:border-l md:border-t-0">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted">Günlük</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-muted">{tx('Günlük')}</p>
           <motion.p className="text-[28px] font-bold leading-none text-primary" whileHover={{ y: -1 }} transition={{ duration: DURATION.fast }}>
             {formatPrice(vehicle.daily_price, { round: true })}
           </motion.p>
           <dl className="mt-2 space-y-0.5 text-xs text-muted">
-            <div className="flex justify-between gap-3"><dt>Haftalık</dt><dd className="font-medium text-text">{formatPrice(vehicle.weekly_price, { round: true })}</dd></div>
-            <div className="flex justify-between gap-3"><dt>Aylık</dt><dd className="font-medium text-text">{formatPrice(vehicle.monthly_price, { round: true })}</dd></div>
+            <div className="flex justify-between gap-3"><dt>{tx('Haftalık')}</dt><dd className="font-medium text-text">{formatPrice(vehicle.weekly_price, { round: true })}</dd></div>
+            <div className="flex justify-between gap-3"><dt>{tx('Aylık')}</dt><dd className="font-medium text-text">{formatPrice(vehicle.monthly_price, { round: true })}</dd></div>
           </dl>
         </div>
-        {tooYoung && <p className="text-xs font-medium text-warning">Bu araç için sürücü yaşı en az {vehicle.category.min_age} olmalıdır.</p>}
-        {maintenance && <p className="text-xs font-medium text-danger">Şu anda bakımda.</p>}
-        <Button as={Link} to={to} fullWidth aria-disabled={blocked || undefined}>Seç</Button>
+        {tooYoung && <p className="text-xs font-medium text-warning">{tx('Bu araç için sürücü yaşı en az')} {vehicle.category.min_age} {tx('olmalıdır.')}</p>}
+        {maintenance && <p className="text-xs font-medium text-danger">{tx('Şu anda bakımda.')}</p>}
+        <Button as={Link} to={to} fullWidth aria-disabled={blocked || undefined}>{tx('Seç')}</Button>
       </div>
     </motion.article>
   )

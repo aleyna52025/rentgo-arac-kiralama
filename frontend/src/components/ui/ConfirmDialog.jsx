@@ -1,15 +1,16 @@
 import { AlertTriangle } from 'lucide-react'
 import Button from './Button'
 import Modal from './Modal'
+import { tx } from '../../i18n'
 
 export default function ConfirmDialog({
   open,
   onClose,
   onConfirm,
-  title = 'Emin misiniz?',
+  title = tx('Emin misiniz?'),
   description,
-  confirmLabel = 'Evet, onayla',
-  cancelLabel = 'Vazgeç',
+  confirmLabel = tx('Evet, onayla'),
+  cancelLabel = tx('Vazgeç'),
   tone = 'danger',
   loading = false,
   children,

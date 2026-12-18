@@ -152,8 +152,8 @@ açtığınız hesaplarda kayıt doğrulaması ve her girişte e-posta kodu iste
 
 | Test grubu | Komut | Son sonuç |
 |---|---|---|
-| Backend (Django) | `python manage.py test` | 228 test, hepsi başarılı |
-| Frontend (Vitest) | `cd frontend; npm test` | 156 test başarılı (11 canlı test bu çalıştırmada atlanır) |
+| Backend (Django) | `python manage.py test` | 234 test, hepsi başarılı |
+| Frontend (Vitest) | `cd frontend; npm test` | 163 test başarılı (11 canlı test bu çalıştırmada atlanır) |
 | Canlı API sözleşmesi | `cd frontend; $env:LIVE_API='1'; $env:SEED_PASSWORD='SEED_PAROLANIZ'; npm run test:live` | 11 test başarılı (backend çalışıyor olmalı) |
 | Kod denetimi / derleme | `cd frontend; npm run lint; npm run build` | 0 hata / derleme başarılı |
 
@@ -161,6 +161,19 @@ Tek uygulamanın testleri: `python manage.py test apps.reservations`. Testler ki
 kontrolleri, fiyat hesabı, tarih çakışması, durum geçişleri, CRUD, güvenlik ayarları, uçtan uca senaryo (kayıttan yoruma)
 ve PostgreSQL'de gerçek eşzamanlılık testini kapsar. Test listesi, sonuçlar ve test sırasında bulunup düzeltilen hatalar:
 [`docs/test-raporu.md`](docs/test-raporu.md).
+
+### Dil desteği (Türkçe / İngilizce)
+
+Site Türkçe açılır; üst menüdeki **TR | EN** düğmesiyle İngilizceye geçilir. Seçim tarayıcıda saklanır.
+
+- Arayüz metinleri: `frontend/src/i18n/en.json` (anahtar Türkçe metindir). Kodda `tx('Giriş Yap')` ile kullanılır; karşılığı yoksa Türkçesi görünür. Eksik çeviri olursa frontend testi hata verir.
+- Tarih ve fiyat biçimi seçilen dile göre değişir.
+- API mesajları ve e-postalar: frontend her istekte `Accept-Language` başlığını gönderir; backend mesajı `apps/core/i18n.py` ile çevirir.
+- Kullanıcıların yazdığı yorum ve mesajlar ile şube adları çevrilmez.
+
+| İngilizce ana sayfa | İngilizce yönetim paneli |
+|---|---|
+| ![İngilizce ana sayfa](docs/ekran-goruntuleri/13-ingilizce-ana-sayfa.png) | ![İngilizce yönetim paneli](docs/ekran-goruntuleri/14-ingilizce-yonetim-paneli.png) |
 
 ### Bakım
 - Süresi dolmuş JWT kayıtlarını temizlemek için (zamanlanmış görev önerilir): `python manage.py flushexpiredtokens`

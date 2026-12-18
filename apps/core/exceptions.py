@@ -9,6 +9,8 @@ from rest_framework import exceptions, status
 from rest_framework.response import Response
 from rest_framework.views import exception_handler
 
+from .i18n import translate, translate_errors
+
 logger = logging.getLogger(__name__)
 
 
@@ -19,7 +21,7 @@ class ConflictError(exceptions.APIException):
 
 
 def _body(detail, code, errors=None):
-    return {"detail": detail, "code": code, "errors": errors or {}}
+    return {"detail": translate(detail), "code": code, "errors": translate_errors(errors or {})}
 
 
 def _flatten(data):

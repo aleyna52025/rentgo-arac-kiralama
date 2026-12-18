@@ -3,6 +3,7 @@ import { Button } from '../ui'
 import PriceRangeSlider from '../ui/PriceRangeSlider'
 import { BODY_TYPE_LABELS, FUEL_LABELS, TRANSMISSION_LABELS, toOptions } from '../../utils/constants'
 import { PRICE_MAX, PRICE_MIN, SORT_OPTIONS, activeFilterCount } from '../../utils/vehicleFilters'
+import { tx } from '../../i18n'
 
 function Group({ title, children }) {
   return (
@@ -13,7 +14,7 @@ function Group({ title, children }) {
   )
 }
 
-function RadioGroup({ name, value, options, onChange, allLabel = 'Tümü' }) {
+function RadioGroup({ name, value, options, onChange, allLabel = tx('Tümü') }) {
   const items = [{ value: '', label: allLabel }, ...options]
   return (
     <div className="flex flex-col gap-1.5">
@@ -44,14 +45,14 @@ export default function VehicleFilters({ filters, categories = [], onChange, onC
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-text">Filtreler{count > 0 && <span className="ml-2 rounded-sm bg-primary px-2 py-0.5 text-xs text-white">{count}</span>}</h2>
+        <h2 className="text-lg font-semibold text-text">{tx('Filtreler')}{count > 0 && <span className="ml-2 rounded-sm bg-primary px-2 py-0.5 text-xs text-white">{count}</span>}</h2>
         {count > 0 && (
-          <Button variant="ghost" size="sm" onClick={onClear} leftIcon={<RotateCcw size={14} />}>Temizle</Button>
+          <Button variant="ghost" size="sm" onClick={onClear} leftIcon={<RotateCcw size={14} />}>{tx('Temizle')}</Button>
         )}
       </div>
 
-      <Group title="Sıralama">
-        <label className="sr-only" htmlFor="sort-select">Sıralama</label>
+      <Group title={tx('Sıralama')}>
+        <label className="sr-only" htmlFor="sort-select">{tx('Sıralama')}</label>
         <select
           id="sort-select"
           value={filters.ordering ?? ''}
@@ -62,33 +63,33 @@ export default function VehicleFilters({ filters, categories = [], onChange, onC
         </select>
       </Group>
 
-      <Group title="Kategori">
+      <Group title={tx('Kategori')}>
         <RadioGroup name="category" value={filters.category} onChange={(v) => onChange({ category: v })}
-          options={categories.map((c) => ({ value: String(c.id), label: c.name }))} />
+          options={categories.map((c) => ({ value: String(c.id), label: tx(c.name) }))} />
       </Group>
 
-      <Group title="Fiyat aralığı">
+      <Group title={tx('Fiyat aralığı')}>
         <PriceRangeSlider
           value={priceValue}
           onCommit={({ min, max }) => onChange({ min_price: min > PRICE_MIN ? min : '', max_price: max < PRICE_MAX ? max : '' })}
         />
       </Group>
 
-      <Group title="Gövde tipi">
+      <Group title={tx('Gövde tipi')}>
         <RadioGroup name="body_type" value={filters.body_type} onChange={(v) => onChange({ body_type: v })} options={toOptions(BODY_TYPE_LABELS)} />
       </Group>
 
-      <Group title="Vites">
+      <Group title={tx('Vites')}>
         <RadioGroup name="transmission" value={filters.transmission} onChange={(v) => onChange({ transmission: v })} options={toOptions(TRANSMISSION_LABELS)} />
       </Group>
 
-      <Group title="Yakıt">
+      <Group title={tx('Yakıt')}>
         <RadioGroup name="fuel" value={filters.fuel} onChange={(v) => onChange({ fuel: v })} options={toOptions(FUEL_LABELS)} />
       </Group>
 
-      <Group title="Koltuk sayısı">
-        <RadioGroup name="min_seats" value={filters.min_seats} onChange={(v) => onChange({ min_seats: v })} allLabel="Fark etmez"
-          options={[{ value: '5', label: '5 ve üzeri' }, { value: '7', label: '7 ve üzeri' }]} />
+      <Group title={tx('Koltuk sayısı')}>
+        <RadioGroup name="min_seats" value={filters.min_seats} onChange={(v) => onChange({ min_seats: v })} allLabel={tx('Fark etmez')}
+          options={[{ value: '5', label: tx('5 ve üzeri') }, { value: '7', label: tx('7 ve üzeri') }]} />
       </Group>
     </div>
   )

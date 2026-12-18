@@ -7,6 +7,7 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from apps.core.exceptions import ConflictError
+from apps.core.i18n import translate
 
 from . import services
 from .models import User
@@ -102,9 +103,9 @@ class ResendVerificationView(APIView):
         body.is_valid(raise_exception=True)
         sent = services.resend_verification_code(body.validated_data["email"])
         if not sent:
-            return Response({"detail": "E-posta şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin.",
+            return Response({"detail": translate("E-posta şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin."),
                              "code": "email_send_failed", "errors": {}}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
-        return Response({"detail": "Hesabınız doğrulanmamışsa e-postanıza yeni bir kod gönderildi."})
+        return Response({"detail": translate("Hesabınız doğrulanmamışsa e-postanıza yeni bir kod gönderildi.")})
 
 
 @extend_schema(tags=["Auth"], summary="Giriş (herkese açık)",
@@ -158,9 +159,9 @@ class LoginResendView(APIView):
         body = LoginChallengeSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         if not services.resend_login_code(body.validated_data["challenge"]):
-            return Response({"detail": "E-posta şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin.",
+            return Response({"detail": translate("E-posta şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin."),
                              "code": "email_send_failed", "errors": {}}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
-        return Response({"detail": "Yeni giriş kodu e-postanıza gönderildi."})
+        return Response({"detail": translate("Yeni giriş kodu e-postanıza gönderildi.")})
 
 
 @extend_schema(tags=["Auth"], summary="Parola sıfırlama kodu iste (herkese açık)",
@@ -177,9 +178,9 @@ class PasswordResetRequestView(APIView):
         body = PasswordResetRequestSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         if not services.request_password_reset(body.validated_data["email"]):
-            return Response({"detail": "E-posta şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin.",
+            return Response({"detail": translate("E-posta şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin."),
                              "code": "email_send_failed", "errors": {}}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
-        return Response({"detail": "Bu e-posta adresine kayıtlı bir hesap varsa parola sıfırlama kodu gönderildi."})
+        return Response({"detail": translate("Bu e-posta adresine kayıtlı bir hesap varsa parola sıfırlama kodu gönderildi.")})
 
 
 @extend_schema(tags=["Auth"], summary="Yeni parolayı belirle (herkese açık)",
@@ -199,7 +200,7 @@ class PasswordResetConfirmView(APIView):
         body.is_valid(raise_exception=True)
         data = body.validated_data
         services.reset_password(data["email"], data["code"], data["new_password"])
-        return Response({"detail": "Parolanız değiştirildi. Yeni parolanızla giriş yapabilirsiniz."})
+        return Response({"detail": translate("Parolanız değiştirildi. Yeni parolanızla giriş yapabilirsiniz.")})
 
 
 @extend_schema(tags=["Auth"], summary="Access token yenile (herkese açık)",
@@ -220,7 +221,7 @@ class LogoutView(APIView):
         try:
             services.blacklist_refresh_token(serializer.validated_data["refresh"])
         except services.InvalidRefreshToken:
-            return Response({"detail": "Refresh token geçersiz veya süresi dolmuş.", "code": "invalid_token",
+            return Response({"detail": translate("Refresh token geçersiz veya süresi dolmuş."), "code": "invalid_token",
                              "errors": {}}, status=status.HTTP_400_BAD_REQUEST)
         return Response(status=status.HTTP_204_NO_CONTENT)
 

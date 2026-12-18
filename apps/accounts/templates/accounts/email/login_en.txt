@@ -1,0 +1,11 @@
+Hello {{ name }},
+
+Your code for logging in to your RentGo account:
+
+    {{ code }}
+
+The code is valid for {{ minutes }} minutes. Enter it in the code field on the login page.
+
+If this was not you, do not share the code and change your password immediately; someone else may have it.
+
+RentGo

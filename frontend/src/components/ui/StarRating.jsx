@@ -1,10 +1,11 @@
 import { Star } from 'lucide-react'
 import { cn } from '../../utils/cn'
+import { tx } from '../../i18n'
 
 export default function StarRating({ value = 0, size = 16, count, showValue = true, className }) {
   const rounded = Math.round((value ?? 0) * 2) / 2
   return (
-    <span className={cn('inline-flex items-center gap-1.5', className)} role="img" aria-label={`5 üzerinden ${value ? value.toFixed(1) : 'puan yok'}`}>
+    <span className={cn('inline-flex items-center gap-1.5', className)} role="img" aria-label={tx('5 üzerinden {v1}', { v1: value ? value.toFixed(1) : tx('puan yok') })}>
       <span className="inline-flex" aria-hidden="true">
         {[1, 2, 3, 4, 5].map((i) => (
           <Star
@@ -20,7 +21,7 @@ export default function StarRating({ value = 0, size = 16, count, showValue = tr
   )
 }
 
-export function StarInput({ value, onChange, label = 'Puan', error }) {
+export function StarInput({ value, onChange, label = tx('Puan'), error }) {
   return (
     <div>
       <div role="radiogroup" aria-label={label} className="inline-flex gap-1">
@@ -30,7 +31,7 @@ export function StarInput({ value, onChange, label = 'Puan', error }) {
             type="button"
             role="radio"
             aria-checked={value === i}
-            aria-label={`${i} yıldız`}
+            aria-label={tx('{i} yıldız', { i })}
             onClick={() => onChange(i)}
             className="rounded-sm p-1 transition-transform hover:scale-110"
           >

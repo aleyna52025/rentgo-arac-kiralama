@@ -9,6 +9,7 @@ import { FUEL_LABELS, ROUTES, TRANSMISSION_LABELS } from '../../utils/constants'
 import { fleetShowcaseItems } from '../../utils/fleetCutouts'
 import { formatKm, formatPrice } from '../../utils/format'
 import { EASE } from '../../styles/motion'
+import { tx } from '../../i18n'
 
 const AUTOPLAY_MS = 3800
 const mod = (v, n) => ((v % n) + n) % n
@@ -43,7 +44,7 @@ function CarSlide({ item, index, count, progress, slot, carW, active }) {
       className="absolute bottom-[58px] left-1/2"
       style={{ x, scale, opacity, zIndex, width: carW, marginLeft: -carW / 2, transformOrigin: '50% 100%' }}
       role="group"
-      aria-roledescription="slayt"
+      aria-roledescription={tx('slayt')}
       aria-label={`${index + 1} / ${count}`}
       aria-hidden={!active}
     >
@@ -133,8 +134,8 @@ export default function FleetShowcase({ initialIndex = 0 }) {
   return (
     <section
       ref={rootRef}
-      aria-roledescription="karusel"
-      aria-label="Filomuz"
+      aria-roledescription={tx('karusel')}
+      aria-label={tx('Filomuz')}
       className="overflow-hidden bg-surface py-14 md:py-20"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -146,8 +147,8 @@ export default function FleetShowcase({ initialIndex = 0 }) {
       }}
     >
       <div className="mx-auto max-w-site px-5 text-center md:px-6">
-        <h2 className="text-[28px] font-bold text-text md:text-[32px]">Filomuzla Tanışın</h2>
-        <p className="mx-auto mt-2 max-w-2xl text-muted">Şehir içi ekonomik araçlardan SUV ve üst segmente, her yolculuğa uygun bir araç.</p>
+        <h2 className="text-[28px] font-bold text-text md:text-[32px]">{tx('Filomuzla Tanışın')}</h2>
+        <p className="mx-auto mt-2 max-w-2xl text-muted">{tx('Şehir içi ekonomik araçlardan SUV ve üst segmente, her yolculuğa uygun bir araç.')}</p>
       </div>
 
       <motion.div
@@ -162,7 +163,7 @@ export default function FleetShowcase({ initialIndex = 0 }) {
         onPanEnd={(_, info) => goTo(Math.round(progress.get() - info.velocity.x / (slot * 5)))}
       >
         {items.map((it, i) => (
-          <GiantWord key={`w-${it.vehicle.id}`} text={it.vehicle.category.name} index={i} count={count} progress={progress} slot={slot} />
+          <GiantWord key={`w-${it.vehicle.id}`} text={tx(it.vehicle.category.name)} index={i} count={count} progress={progress} slot={slot} />
         ))}
 
         <motion.div
@@ -185,7 +186,7 @@ export default function FleetShowcase({ initialIndex = 0 }) {
         <button
           type="button"
           onClick={prev}
-          aria-label="Önceki araç"
+          aria-label={tx('Önceki araç')}
           className="absolute left-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-sm border border-border bg-white text-text transition-colors hover:border-primary hover:text-primary md:flex"
         >
           <ArrowLeft size={20} />
@@ -193,7 +194,7 @@ export default function FleetShowcase({ initialIndex = 0 }) {
         <button
           type="button"
           onClick={next}
-          aria-label="Sonraki araç"
+          aria-label={tx('Sonraki araç')}
           className="absolute right-3 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-sm border border-border bg-white text-text transition-colors hover:border-primary hover:text-primary md:flex"
         >
           <ArrowRight size={20} />
@@ -209,23 +210,23 @@ export default function FleetShowcase({ initialIndex = 0 }) {
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3, ease: EASE }}
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{v.category.name}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{tx(v.category.name)}</p>
             <h3 className="mt-1 text-[28px] font-bold text-text">{v.brand} {v.model}</h3>
             <p className="mt-1.5 text-sm text-muted">
-              {v.year} · {TRANSMISSION_LABELS[v.transmission]} · {FUEL_LABELS[v.fuel]} · {v.seats} Koltuk · {formatKm(v.mileage)}
+              {v.year} · {TRANSMISSION_LABELS[v.transmission]} · {FUEL_LABELS[v.fuel]} · {v.seats} {tx('Koltuk ·')} {formatKm(v.mileage)}
             </p>
             <p className="mt-3 text-sm text-muted">
-              Günlük <span className="text-xl font-bold text-primary">{formatPrice(v.daily_price, { round: true })}</span>
+              {tx('Günlük')} <span className="text-xl font-bold text-primary">{formatPrice(v.daily_price, { round: true })}</span>
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
-              <Button as={Link} to={`${ROUTES.VEHICLES}?category=${v.category.id}`}>{v.category.name} Araçlarını Gör</Button>
-              <Link to={ROUTES.vehicle(v.id)} className="text-sm font-semibold text-text underline-offset-4 hover:text-primary hover:underline">Bu aracı incele</Link>
+              <Button as={Link} to={`${ROUTES.VEHICLES}?category=${v.category.id}`}>{tx('{name} Araçlarını Gör', { name: tx(v.category.name) })}</Button>
+              <Link to={ROUTES.vehicle(v.id)} className="text-sm font-semibold text-text underline-offset-4 hover:text-primary hover:underline">{tx('Bu aracı incele')}</Link>
             </div>
           </motion.div>
         </AnimatePresence>
       </div>
 
-      <div className="mx-auto mt-4 flex max-w-xs items-center justify-center gap-2 px-5" role="tablist" aria-label="Araç seçimi">
+      <div className="mx-auto mt-4 flex max-w-xs items-center justify-center gap-2 px-5" role="tablist" aria-label={tx('Araç seçimi')}>
         {items.map((it, i) => (
           <button
             key={it.vehicle.id}

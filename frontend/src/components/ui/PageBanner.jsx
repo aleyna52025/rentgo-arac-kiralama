@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { cn } from '../../utils/cn'
+import { tx } from '../../i18n'
 
 export default function PageBanner({ title, description, breadcrumbs, actions, className, children }) {
   return (
     <div className={cn('border-b border-border bg-surface', className)}>
       <div className="mx-auto max-w-site px-5 py-8 md:px-6 md:py-10">
         {breadcrumbs?.length > 0 && (
-          <nav aria-label="Sayfa yolu" className="mb-3">
+          <nav aria-label={tx('Sayfa yolu')} className="mb-3">
             <ol className="flex flex-wrap items-center gap-1 text-[13px] text-muted">
               {breadcrumbs.map((b, i) => (
                 <li key={b.label} className="flex items-center gap-1">

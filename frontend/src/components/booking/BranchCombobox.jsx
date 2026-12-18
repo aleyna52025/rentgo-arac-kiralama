@@ -4,10 +4,11 @@ import { cn } from '../../utils/cn'
 import { fold } from '../../utils/text'
 import { controlClass, describedBy } from '../ui/fieldStyles'
 import { Field } from '../ui/Field'
+import { tx } from '../../i18n'
 
 const isAirport = (b) => /havalimani|havaalani/.test(fold(b.name))
 
-export default function BranchCombobox({ label, branches = [], value, onChange, error, placeholder = 'Şehir, havalimanı veya şube', required, loading }) {
+export default function BranchCombobox({ label, branches = [], value, onChange, error, placeholder = tx('Şehir, havalimanı veya şube'), required, loading }) {
   const id = useId()
   const listId = `${id}-list`
   const wrapRef = useRef(null)
@@ -72,7 +73,7 @@ export default function BranchCombobox({ label, branches = [], value, onChange, 
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, error)}
           autoComplete="off"
-          placeholder={loading ? 'Şubeler yükleniyor…' : placeholder}
+          placeholder={loading ? tx('Şubeler yükleniyor…') : placeholder}
           value={text}
           onFocus={() => setOpen(true)}
           onChange={(e) => {
@@ -92,7 +93,7 @@ export default function BranchCombobox({ label, branches = [], value, onChange, 
             aria-label={label}
             className="absolute z-40 mt-1 max-h-64 w-full overflow-auto rounded-md border border-border bg-white py-1 shadow-pop"
           >
-            {options.length === 0 && <li className="px-3 py-3 text-sm text-muted">Eşleşen şube bulunamadı</li>}
+            {options.length === 0 && <li className="px-3 py-3 text-sm text-muted">{tx('Eşleşen şube bulunamadı')}</li>}
             {options.map((b, i) => (
               <li
                 key={b.id}
@@ -108,7 +109,7 @@ export default function BranchCombobox({ label, branches = [], value, onChange, 
                   <span className="text-text">{b.name}</span>
                   <span className="text-muted"> · {b.city}</span>
                 </span>
-                {isAirport(b) && <span className="rounded-sm bg-primary-soft px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">Havalimanı</span>}
+                {isAirport(b) && <span className="rounded-sm bg-primary-soft px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">{tx('Havalimanı')}</span>}
               </li>
             ))}
           </ul>

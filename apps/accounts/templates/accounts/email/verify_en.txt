@@ -1,0 +1,11 @@
+Hello {{ name }},
+
+Your verification code for activating your RentGo account:
+
+    {{ code }}
+
+The code is valid for {{ minutes }} minutes. Enter it in the verification field on the sign-up page.
+
+If you did not sign up, ignore this email; the account cannot be used without verification.
+
+RentGo

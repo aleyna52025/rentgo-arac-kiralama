@@ -1,4 +1,5 @@
 import { BRAND } from '../config/brand'
+import { tx } from '../i18n'
 
 export const APP_NAME = BRAND.name
 
@@ -11,11 +12,11 @@ export const ROLES = Object.freeze({
 })
 
 export const ROLE_LABELS = {
-  [ROLES.CUSTOMER]: 'Müşteri',
-  [ROLES.OWNER]: 'Araç Sahibi',
-  [ROLES.STAFF]: 'Personel',
-  [ROLES.MANAGER]: 'Şube Yöneticisi',
-  [ROLES.ADMIN]: 'Yönetici',
+  [ROLES.CUSTOMER]: tx('Müşteri'),
+  [ROLES.OWNER]: tx('Araç Sahibi'),
+  [ROLES.STAFF]: tx('Personel'),
+  [ROLES.MANAGER]: tx('Şube Yöneticisi'),
+  [ROLES.ADMIN]: tx('Yönetici'),
 }
 
 export const RESERVATION_STATUS = Object.freeze({
@@ -27,11 +28,11 @@ export const RESERVATION_STATUS = Object.freeze({
 })
 
 export const RESERVATION_STATUS_LABELS = {
-  [RESERVATION_STATUS.PENDING]: 'Beklemede',
-  [RESERVATION_STATUS.APPROVED]: 'Onaylandı',
-  [RESERVATION_STATUS.DELIVERED]: 'Teslim Edildi',
-  [RESERVATION_STATUS.COMPLETED]: 'Tamamlandı',
-  [RESERVATION_STATUS.CANCELLED]: 'İptal',
+  [RESERVATION_STATUS.PENDING]: tx('Beklemede'),
+  [RESERVATION_STATUS.APPROVED]: tx('Onaylandı'),
+  [RESERVATION_STATUS.DELIVERED]: tx('Teslim Edildi'),
+  [RESERVATION_STATUS.COMPLETED]: tx('Tamamlandı'),
+  [RESERVATION_STATUS.CANCELLED]: tx('İptal'),
 }
 
 export const RESERVATION_STATUS_TONES = {
@@ -49,9 +50,9 @@ export const VEHICLE_STATUS = Object.freeze({
 })
 
 export const VEHICLE_STATUS_LABELS = {
-  [VEHICLE_STATUS.AVAILABLE]: 'Müsait',
-  [VEHICLE_STATUS.RENTED]: 'Kirada',
-  [VEHICLE_STATUS.MAINTENANCE]: 'Bakımda',
+  [VEHICLE_STATUS.AVAILABLE]: tx('Müsait'),
+  [VEHICLE_STATUS.RENTED]: tx('Kirada'),
+  [VEHICLE_STATUS.MAINTENANCE]: tx('Bakımda'),
 }
 
 export const VEHICLE_STATUS_TONES = {
@@ -60,8 +61,8 @@ export const VEHICLE_STATUS_TONES = {
   [VEHICLE_STATUS.MAINTENANCE]: 'danger',
 }
 
-export const TRANSMISSION_LABELS = { manual: 'Manuel', automatic: 'Otomatik' }
-export const FUEL_LABELS = { petrol: 'Benzin', diesel: 'Dizel', hybrid: 'Hibrit', electric: 'Elektrik', lpg: 'LPG' }
+export const TRANSMISSION_LABELS = { manual: tx('Manuel'), automatic: tx('Otomatik') }
+export const FUEL_LABELS = { petrol: tx('Benzin'), diesel: tx('Dizel'), hybrid: tx('Hibrit'), electric: tx('Elektrik'), lpg: 'LPG' }
 export const BODY_TYPE_LABELS = {
   sedan: 'Sedan',
   hatchback: 'Hatchback',
@@ -72,9 +73,9 @@ export const BODY_TYPE_LABELS = {
 }
 
 export const PAYMENT_METHOD = Object.freeze({ CARD: 'card', CASH: 'cash' })
-export const PAYMENT_METHOD_LABELS = { card: 'Kredi / Banka Kartı', cash: 'Şubede Nakit' }
+export const PAYMENT_METHOD_LABELS = { card: tx('Kredi / Banka Kartı'), cash: tx('Şubede Nakit') }
 
-export const DISCOUNT_TYPE_LABELS = { percent: 'Yüzde', fixed: 'Sabit tutar' }
+export const DISCOUNT_TYPE_LABELS = { percent: tx('Yüzde'), fixed: tx('Sabit tutar') }
 
 export const toOptions = (labels) => Object.entries(labels).map(([value, label]) => ({ value, label }))
 
@@ -139,10 +140,10 @@ export const verifyEmailPath = (email) => `${ROUTES.VERIFY_EMAIL}?email=${encode
 export const PAGE_SIZE = 12
 
 export const DRIVER_AGE_OPTIONS = [
-  { value: '18', label: '18 - 20 yaş' },
-  { value: '21', label: '21 - 24 yaş' },
-  { value: '25', label: '25 - 29 yaş' },
-  { value: '30', label: '30 - 65 yaş' },
+  { value: '18', label: tx('18 - 20 yaş') },
+  { value: '21', label: tx('21 - 24 yaş') },
+  { value: '25', label: tx('25 - 29 yaş') },
+  { value: '30', label: tx('30 - 65 yaş') },
 ]
 
 export const APPLICATION_STATUS = Object.freeze({
@@ -153,10 +154,10 @@ export const APPLICATION_STATUS = Object.freeze({
 })
 
 export const APPLICATION_STATUS_LABELS = {
-  [APPLICATION_STATUS.PENDING]: 'İncelemede',
-  [APPLICATION_STATUS.APPROVED]: 'Onaylandı',
-  [APPLICATION_STATUS.REJECTED]: 'Reddedildi',
-  [APPLICATION_STATUS.WITHDRAWN]: 'Geri çekildi',
+  [APPLICATION_STATUS.PENDING]: tx('İncelemede'),
+  [APPLICATION_STATUS.APPROVED]: tx('Onaylandı'),
+  [APPLICATION_STATUS.REJECTED]: tx('Reddedildi'),
+  [APPLICATION_STATUS.WITHDRAWN]: tx('Geri çekildi'),
 }
 
 export const APPLICATION_STATUS_TONES = {

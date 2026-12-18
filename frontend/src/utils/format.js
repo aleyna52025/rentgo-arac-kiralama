@@ -1,14 +1,19 @@
 import { format, parse, isValid, startOfDay } from 'date-fns'
-import { tr } from 'date-fns/locale'
+import { enGB, tr } from 'date-fns/locale'
+import { isEnglish } from '../i18n'
 
-const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 2 })
-const currencyRound = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 })
+const locale = isEnglish ? 'en-GB' : 'tr-TR'
+
+const currency = new Intl.NumberFormat(locale, { style: 'currency', currency: 'TRY', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 2 })
+const currencyRound = new Intl.NumberFormat(locale, { style: 'currency', currency: 'TRY', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 })
 
 export function formatPrice(value, { round = false } = {}) {
   const n = Number(value)
   if (value === null || value === undefined || value === '' || Number.isNaN(n)) return '-'
   return (round ? currencyRound : currency).format(n)
 }
+
+export const formatPercent = (value) => (isEnglish ? `${Number(value)}%` : `%${Number(value)}`)
 
 export function fromApiDate(value) {
   if (!value) return null
@@ -23,14 +28,14 @@ export function toApiDate(date) {
 
 export function formatDate(value, pattern = 'd MMM yyyy') {
   const d = fromApiDate(value)
-  return d ? format(d, pattern, { locale: tr }) : '-'
+  return d ? format(d, pattern, { locale: isEnglish ? enGB : tr }) : '-'
 }
 
 export function formatDateTime(value) {
   return formatDate(value, 'd MMM yyyy HH:mm')
 }
 
-export const formatKm = (km) => (Number.isFinite(Number(km)) ? `${new Intl.NumberFormat('tr-TR').format(Number(km))} km` : '-')
+export const formatKm = (km) => (Number.isFinite(Number(km)) ? `${new Intl.NumberFormat(locale).format(Number(km))} km` : '-')
 
 export const today = () => startOfDay(new Date())
 

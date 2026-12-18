@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 
 from apps.accounts.permissions import IsAdmin, IsBranchManager, IsCustomer, IsOwnerOrStaff, IsStaff
 from apps.core.exceptions import ConflictError
+from apps.core.i18n import translate
 
 from . import selectors, services
 from .filters import ReservationFilter
@@ -188,7 +189,7 @@ class ReservationViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, mixins.
         body.is_valid(raise_exception=True)
         payment = services.pay(request.user, self.get_object().pk, body.validated_data)
         if payment.status == "failed":
-            return Response({"detail": "Ödeme reddedildi. Kart bilgilerinizi kontrol edin.",
+            return Response({"detail": translate("Ödeme reddedildi. Kart bilgilerinizi kontrol edin."),
                              "code": "payment_failed", "errors": {}, "payment": PaymentSerializer(payment).data},
                             status=status.HTTP_400_BAD_REQUEST)
         return Response(PaymentSerializer(payment).data)

@@ -2,6 +2,7 @@ import { forwardRef, useId, useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 import { Field } from './Field'
 import { controlClass, describedBy } from './fieldStyles'
+import { tx } from '../../i18n'
 
 const Input = forwardRef(function Input(
   { label, error, hint, icon: Icon, required, className, id: idProp, type = 'text', ...props },
@@ -30,7 +31,7 @@ const Input = forwardRef(function Input(
           <button
             type="button"
             onClick={() => setVisible((v) => !v)}
-            aria-label={visible ? 'Parolayı gizle' : 'Parolayı göster'}
+            aria-label={visible ? tx('Parolayı gizle') : tx('Parolayı göster')}
             aria-pressed={visible}
             className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-sm text-muted hover:bg-surface-alt hover:text-text"
           >

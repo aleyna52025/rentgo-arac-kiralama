@@ -9,6 +9,7 @@ import { resendVerification } from '../../api/auth'
 import { useAuth } from '../../hooks/useAuth'
 import { ROUTES } from '../../utils/constants'
 import { fullName } from '../../utils/format'
+import { tx } from '../../i18n'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -21,27 +22,27 @@ export default function VerifyEmail() {
   const emailSent = location.state?.emailSent
 
   const notice = emailSent === false
-    ? 'Kod şu anda gönderilemedi. Birazdan "Kodu yeniden gönder" ile tekrar deneyin.'
-    : <>Doğrulama kodu {initialEmail ? <strong className="break-all">{initialEmail}</strong> : 'e-posta adresinize'} gönderildi. Kod 15 dakika geçerlidir; gelen kutunuzda yoksa spam klasörüne bakın.</>
+    ? tx('Kod şu anda gönderilemedi. Birazdan "Kodu yeniden gönder" ile tekrar deneyin.')
+    : <>{tx('Doğrulama kodu')} {initialEmail ? <strong className="break-all">{initialEmail}</strong> : tx('e-posta adresinize')} {tx('gönderildi. Kod 15 dakika geçerlidir; gelen kutunuzda yoksa spam klasörüne bakın.')}</>
 
   return (
     <AuthShell
-      title="E-postanı doğrula"
-      subtitle="Hesabını kullanmaya başlamak için e-postana gönderdiğimiz 6 haneli kodu gir."
-      footer={<>Yanlış adres mi girdin? <Link to={ROUTES.REGISTER} className="font-semibold text-primary hover:underline">Yeniden kayıt ol</Link></>}
+      title={tx('E-postanı doğrula')}
+      subtitle={tx('Hesabını kullanmaya başlamak için e-postana gönderdiğimiz 6 haneli kodu gir.')}
+      footer={<>{tx('Yanlış adres mi girdin?')} <Link to={ROUTES.REGISTER} className="font-semibold text-primary hover:underline">{tx('Yeniden kayıt ol')}</Link></>}
     >
-      <Seo title="E-posta Doğrulama" />
+      <Seo title={tx('E-posta Doğrulama')} />
       <CodeForm
         notice={notice}
         initialCooldown={emailSent ? RESEND_SECONDS : 0}
-        validate={() => (EMAIL_RE.test(email.trim()) ? '' : 'Geçerli bir e-posta adresi girin.')}
+        validate={() => (EMAIL_RE.test(email.trim()) ? '' : tx('Geçerli bir e-posta adresi girin.'))}
         onVerify={async (code) => {
           const user = await verifyEmail(email.trim(), code)
-          toast.success(`E-posta adresiniz doğrulandı. Hoş geldiniz, ${fullName(user)}`)
+          toast.success(tx('E-posta adresiniz doğrulandı. Hoş geldiniz, {user}', { user: fullName(user) }))
         }}
         onResend={() => resendVerification(email.trim())}
         beforeCode={!initialEmail && (
-          <Input label="E-posta" type="email" autoComplete="email" icon={Mail} placeholder="ornek@mail.com" required
+          <Input label={tx('E-posta')} type="email" autoComplete="email" icon={Mail} placeholder="ornek@mail.com" required
             value={email} onChange={(e) => setEmail(e.target.value)} />
         )}
       />

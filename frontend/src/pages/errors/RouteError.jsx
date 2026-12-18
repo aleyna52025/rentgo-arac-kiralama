@@ -1,5 +1,6 @@
 import { useRouteError } from 'react-router-dom'
 import { Container, ErrorState } from '../../components/ui'
+import { tx } from '../../i18n'
 
 export default function RouteError() {
   const error = useRouteError()
@@ -7,8 +8,8 @@ export default function RouteError() {
   return (
     <Container className="py-20">
       <ErrorState
-        title="Sayfa yüklenirken bir sorun oluştu"
-        message="Beklenmeyen bir hata oluştu. Sayfayı yenilemeyi deneyin; sorun sürerse daha sonra tekrar deneyin."
+        title={tx('Sayfa yüklenirken bir sorun oluştu')}
+        message={tx('Beklenmeyen bir hata oluştu. Sayfayı yenilemeyi deneyin; sorun sürerse daha sonra tekrar deneyin.')}
         onRetry={() => window.location.reload()}
       />
     </Container>

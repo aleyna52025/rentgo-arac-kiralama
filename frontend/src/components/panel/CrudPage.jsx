@@ -6,6 +6,7 @@ import { PanelCard } from './PanelParts'
 import { Button, ConfirmDialog, DataTable, DatePicker, Input, Modal, PageHeader, Pagination, Select, Seo, Textarea } from '../ui'
 import { parseApiError } from '../../utils/errors'
 import { pageCountOf } from '../../utils/pagination'
+import { lower, tx } from '../../i18n'
 
 const PAGE_SIZE = 15
 
@@ -34,7 +35,7 @@ export default function CrudPage({
   const save = useMutation({
     mutationFn: ({ row, values }) => (row ? update(row.id, toPayload(values, row)) : create(toPayload(values, null))),
     onSuccess: (_, { row }) => {
-      toast.success(row ? `${singular} güncellendi.` : `${singular} eklendi.`)
+      toast.success(row ? tx('{singular} güncellendi.', { singular }) : tx('{singular} eklendi.', { singular }))
       setEditing(null)
       queryClient.invalidateQueries({ queryKey })
     },
@@ -49,7 +50,7 @@ export default function CrudPage({
   const del = useMutation({
     mutationFn: (row) => remove(row.id),
     onSuccess: () => {
-      toast.success(`${singular} silindi.`)
+      toast.success(tx('{singular} silindi.', { singular }))
       setDeleting(null)
       queryClient.invalidateQueries({ queryKey })
     },
@@ -71,8 +72,8 @@ export default function CrudPage({
       key: '_actions', header: '', align: 'right',
       render: (row) => (
         <div className="flex justify-end gap-1">
-          <Button size="sm" variant="ghost" onClick={() => open(row)} aria-label={`${deleteLabel(row)} düzenle`}><Pencil size={15} /></Button>
-          {remove && <Button size="sm" variant="ghost" onClick={() => setDeleting(row)} aria-label={`${deleteLabel(row)} sil`} className="text-danger"><Trash2 size={15} /></Button>}
+          <Button size="sm" variant="ghost" onClick={() => open(row)} aria-label={tx('{row} düzenle', { row: deleteLabel(row) })}><Pencil size={15} /></Button>
+          {remove && <Button size="sm" variant="ghost" onClick={() => setDeleting(row)} aria-label={tx('{row} sil', { row: deleteLabel(row) })} className="text-danger"><Trash2 size={15} /></Button>}
         </div>
       ),
     },
@@ -85,7 +86,7 @@ export default function CrudPage({
       case 'textarea':
         return <Textarea key={f.name} {...common} rows={3} value={v ?? ''} onChange={(e) => setValue(f.name, e.target.value)} />
       case 'select':
-        return <Select key={f.name} {...common} options={f.options} placeholder={f.placeholder ?? 'Seçin'} value={v ?? ''} onChange={(e) => setValue(f.name, e.target.value)} />
+        return <Select key={f.name} {...common} options={f.options} placeholder={f.placeholder ?? tx('Seçin')} value={v ?? ''} onChange={(e) => setValue(f.name, e.target.value)} />
       case 'date':
         return <DatePicker key={f.name} {...common} value={v ?? null} onChange={(d) => setValue(f.name, d)} />
       case 'checkbox':
@@ -113,11 +114,11 @@ export default function CrudPage({
   return (
     <>
       <Seo title={title} noIndex />
-      <PageHeader title={title} description={description} actions={<Button leftIcon={<Plus size={16} />} onClick={() => open(null)}>{singular} ekle</Button>} />
+      <PageHeader title={title} description={description} actions={<Button leftIcon={<Plus size={16} />} onClick={() => open(null)}>{tx('{singular} ekle', { singular })}</Button>} />
       {searchable && (
         <form className="mb-4 flex max-w-md gap-2" onSubmit={(e) => { e.preventDefault(); setPage(1); setSearch(new FormData(e.currentTarget).get('q').trim()) }}>
-          <Input name="q" aria-label="Ara" placeholder="Ara…" icon={Search} defaultValue={search} />
-          <Button type="submit" variant="outline">Ara</Button>
+          <Input name="q" aria-label={tx('Ara')} placeholder={tx('Ara…')} icon={Search} defaultValue={search} />
+          <Button type="submit" variant="outline">{tx('Ara')}</Button>
         </form>
       )}
       <PanelCard className={isPlaceholderData ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
@@ -129,8 +130,8 @@ export default function CrudPage({
         open={Boolean(editing)}
         onClose={closeEditor}
         size={modalSize}
-        title={editing?.row ? `${singular} düzenle` : `Yeni ${singular.toLocaleLowerCase('tr')}`}
-        footer={<><Button variant="outline" onClick={closeEditor} disabled={save.isPending}>Vazgeç</Button><Button loading={save.isPending} onClick={() => save.mutate(editing)}>Kaydet</Button></>}
+        title={editing?.row ? tx('{singular} düzenle', { singular }) : tx('Yeni {singular}', { singular: lower(singular) })}
+        footer={<><Button variant="outline" onClick={closeEditor} disabled={save.isPending}>{tx('Vazgeç')}</Button><Button loading={save.isPending} onClick={() => save.mutate(editing)}>{tx('Kaydet')}</Button></>}
       >
         {editing && (
           <form className="grid gap-4 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); save.mutate(editing) }} noValidate>
@@ -145,9 +146,9 @@ export default function CrudPage({
         onClose={closeDelete}
         onConfirm={() => del.mutate(deleting)}
         loading={del.isPending}
-        title={`${singular} silinsin mi?`}
-        description={deleting ? `"${deleteLabel(deleting)}" kalıcı olarak silinecek. Bu kayıt bir rezervasyonda kullanıldıysa sistem silmeye izin vermez.` : ''}
-        confirmLabel="Evet, sil"
+        title={tx('{singular} silinsin mi?', { singular })}
+        description={deleting ? tx('"{deleting}" kalıcı olarak silinecek. Bu kayıt bir rezervasyonda kullanıldıysa sistem silmeye izin vermez.', { deleting: deleteLabel(deleting) }) : ''}
+        confirmLabel={tx('Evet, sil')}
       />
     </>
   )

@@ -1,9 +1,10 @@
 import { CheckCircle2 } from 'lucide-react'
+import { tx } from '../../i18n'
 
 const PERKS = [
-  'Rezervasyonlarını tek ekrandan takip et',
-  'Toplam fiyatı ödemeden önce gör',
-  'Kuponlardan ve kampanyalardan yararlan',
+  tx('Rezervasyonlarını tek ekrandan takip et'),
+  tx('Toplam fiyatı ödemeden önce gör'),
+  tx('Kuponlardan ve kampanyalardan yararlan'),
 ]
 
 export default function AuthShell({ title, subtitle, children, footer, wide = false }) {
@@ -13,7 +14,7 @@ export default function AuthShell({ title, subtitle, children, footer, wide = fa
         <img src="/images/hero-yol-dikey.webp" alt="" width="1000" height="1243" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-text/45" />
         <div className="relative flex h-full flex-col justify-end p-10 text-white">
-          <h2 className="text-3xl font-bold leading-tight">Yolculuğun burada başlıyor.</h2>
+          <h2 className="text-3xl font-bold leading-tight">{tx('Yolculuğun burada başlıyor.')}</h2>
           <ul className="mt-6 space-y-3">
             {PERKS.map((p) => (
               <li key={p} className="flex items-center gap-3 text-base">

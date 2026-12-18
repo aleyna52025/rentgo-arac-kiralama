@@ -4,6 +4,7 @@ import { EmptyState, ErrorState, Pagination, Skeleton, StarRating } from '../ui'
 import { useVehicleReviews } from '../../hooks/queries'
 import { formatDate, initials } from '../../utils/format'
 import { pageCountOf } from '../../utils/pagination'
+import { tx } from '../../i18n'
 
 const PAGE_SIZE = 5
 
@@ -31,11 +32,11 @@ export default function ReviewList({ vehicleId }) {
   const { data, isLoading, isError, error, refetch } = useVehicleReviews(vehicleId, { page, page_size: PAGE_SIZE })
 
   if (isLoading) {
-    return <div className="space-y-4" aria-label="Yorumlar yükleniyor">{[0, 1].map((i) => <Skeleton key={i} className="h-20 w-full" />)}</div>
+    return <div className="space-y-4" aria-label={tx('Yorumlar yükleniyor')}>{[0, 1].map((i) => <Skeleton key={i} className="h-20 w-full" />)}</div>
   }
-  if (isError) return <ErrorState error={error} onRetry={refetch} title="Yorumlar yüklenemedi" />
+  if (isError) return <ErrorState error={error} onRetry={refetch} title={tx('Yorumlar yüklenemedi')} />
   if (!data.results.length) {
-    return <EmptyState icon={MessageSquareText} title="Henüz yorum yok" description="Bu aracı kiralayıp teslim eden müşteriler yorum yapabilir." />
+    return <EmptyState icon={MessageSquareText} title={tx('Henüz yorum yok')} description={tx('Bu aracı kiralayıp teslim eden müşteriler yorum yapabilir.')} />
   }
   return (
     <div>

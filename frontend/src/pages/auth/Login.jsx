@@ -12,6 +12,7 @@ import { resendVerification } from '../../api/auth'
 import { ROUTES, verifyEmailPath } from '../../utils/constants'
 import { handleApiError, parseApiError } from '../../utils/errors'
 import { fullName } from '../../utils/format'
+import { tx } from '../../i18n'
 
 export default function Login() {
   const { login } = useAuth()
@@ -32,7 +33,7 @@ export default function Login() {
         navigate(ROUTES.LOGIN_CODE, { state: { challenge, email, emailSent, from: location.state?.from } })
         return
       }
-      toast.success(`Hoş geldiniz, ${fullName(result)}`)
+      toast.success(tx('Hoş geldiniz, {result}', { result: fullName(result) }))
     } catch (error) {
       const parsed = parseApiError(error)
       if (parsed.code === 'email_not_verified') {
@@ -49,20 +50,20 @@ export default function Login() {
 
   return (
     <AuthShell
-      title="Giriş yap"
-      subtitle="Rezervasyonlarını yönetmek için hesabına giriş yap."
-      footer={<>Hesabın yok mu? <Link to={ROUTES.REGISTER} className="font-semibold text-primary hover:underline">Kayıt ol</Link></>}
+      title={tx('Giriş yap')}
+      subtitle={tx('Rezervasyonlarını yönetmek için hesabına giriş yap.')}
+      footer={<>{tx('Hesabın yok mu?')} <Link to={ROUTES.REGISTER} className="font-semibold text-primary hover:underline">{tx('Kayıt ol')}</Link></>}
     >
-      <Seo title="Giriş Yap" />
+      <Seo title={tx('Giriş Yap')} />
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
         {formError && (
           <div role="alert" className="rounded-sm border border-danger/25 bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
             {formError}
           </div>
         )}
-        <Input label="E-posta" type="email" autoComplete="email" icon={Mail} placeholder="ornek@mail.com" required {...register('email')} error={errors.email?.message} />
+        <Input label={tx('E-posta')} type="email" autoComplete="email" icon={Mail} placeholder="ornek@mail.com" required {...register('email')} error={errors.email?.message} />
         <div>
-          <Input label="Parola" type="password" autoComplete="current-password" icon={Lock} placeholder="Parolanızı girin" required {...register('password')} error={errors.password?.message} />
+          <Input label={tx('Parola')} type="password" autoComplete="current-password" icon={Lock} placeholder={tx('Parolanızı girin')} required {...register('password')} error={errors.password?.message} />
           <div className="mt-2 text-right">
             <Link
               to={ROUTES.FORGOT_PASSWORD}
@@ -70,10 +71,10 @@ export default function Login() {
                 e.preventDefault()
                 navigate(ROUTES.FORGOT_PASSWORD, { state: { email: getValues('email').trim() } })
               }}
-              className="text-sm font-semibold text-primary hover:underline">Şifremi unuttum</Link>
+              className="text-sm font-semibold text-primary hover:underline">{tx('Şifremi unuttum')}</Link>
           </div>
         </div>
-        <Button type="submit" size="lg" fullWidth loading={isSubmitting}>Giriş Yap</Button>
+        <Button type="submit" size="lg" fullWidth loading={isSubmitting}>{tx('Giriş Yap')}</Button>
       </form>
     </AuthShell>
   )
